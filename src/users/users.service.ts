@@ -73,11 +73,16 @@ export class UsersService {
   }
 
   async create(dto: CreateUserDto, actorUserId?: string) {
-    const existingUsername = await this.prisma.users.findUnique({ where: { username: dto.username } });
+    // Trim sama seperti registrasi (lihat AuthService.register).
+    const username = dto.username.trim();
+    const email = dto.email.trim();
+    if (!username) throw new BadRequestException('Username tidak boleh kosong');
+
+    const existingUsername = await this.prisma.users.findUnique({ where: { username } });
     if (existingUsername) throw new ConflictException('Username sudah dipakai');
 
     const existingEmail = await this.prisma.users.findFirst({
-      where: { email: { equals: dto.email.trim(), mode: 'insensitive' } },
+      where: { email: { equals: email, mode: 'insensitive' } },
     });
     if (existingEmail) throw new ConflictException('Email sudah dipakai');
 
@@ -87,14 +92,14 @@ export class UsersService {
     const hashedPassword = await bcrypt.hash(dto.password, 10);
     const user = await this.prisma.users.create({
       data: {
-        username: dto.username,
+        username,
         password: hashedPassword,
         hash_algorithm: 'bcrypt',
         first_name: dto.firstName,
         last_name: dto.lastName,
         gender: dto.gender,
         affiliation: dto.affiliation,
-        email: dto.email,
+        email,
         phone: dto.phone,
         country: dto.country,
         role: dto.role,

@@ -66,11 +66,18 @@ export class AuthService {
       throw new BadRequestException('Passwords do not match');
     }
 
-    const existingUsername = await this.prisma.users.findUnique({ where: { username: dto.username } });
+    // Spasi di awal/akhir username & email dibuang — login nge-trim
+    // input, jadi username " budi" yang kesimpen apa adanya nggak akan
+    // pernah cocok (kasus nyata: 12 akun nggak bisa login pakai username).
+    const username = dto.username.trim();
+    const email = dto.email.trim();
+    if (!username) throw new BadRequestException('Username tidak boleh kosong');
+
+    const existingUsername = await this.prisma.users.findUnique({ where: { username } });
     if (existingUsername) throw new ConflictException('Username already exists');
 
     const existingEmail = await this.prisma.users.findFirst({
-      where: { email: { equals: dto.email.trim(), mode: 'insensitive' } },
+      where: { email: { equals: email, mode: 'insensitive' } },
     });
     if (existingEmail) throw new ConflictException('Email already exists');
 
@@ -78,10 +85,10 @@ export class AuthService {
 
     const user = await this.prisma.users.create({
       data: {
-        username: dto.username,
+        username,
         first_name: dto.firstName,
         last_name: dto.lastName,
-        email: dto.email,
+        email,
         password: hashedPassword,
         hash_algorithm: 'bcrypt',
         gender: dto.gender,
