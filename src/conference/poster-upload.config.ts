@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import { existsSync, mkdirSync } from 'fs';
 import { extname, join } from 'path';
 import { diskStorage } from 'multer';
+import { t, langOf } from '../i18n/i18n';
 
 // Pola sama seperti papers-upload.config.ts / payment-upload.config.ts:
 // disk lokal server, bukan Supabase Storage.
@@ -19,9 +20,9 @@ export const posterUploadOptions = {
       cb(null, `${Date.now()}-${randomUUID()}${extname(file.originalname)}`);
     },
   }),
-  fileFilter: (_req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
+  fileFilter: (req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
     if (!file.mimetype.startsWith('image/')) {
-      cb(new BadRequestException('Poster harus berupa gambar'), false);
+      cb(new BadRequestException(t('errors.upload.posterImage', undefined, langOf(req))), false);
       return;
     }
     cb(null, true);

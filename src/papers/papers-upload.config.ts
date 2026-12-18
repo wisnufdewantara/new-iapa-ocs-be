@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import { existsSync, mkdirSync } from 'fs';
 import { extname, join } from 'path';
 import { diskStorage } from 'multer';
+import { t, langOf } from '../i18n/i18n';
 
 // Upload baru (Submit Paper dst) disimpan di disk server sendiri, BUKAN
 // Supabase Storage — keputusan user biar newocs independen dari Supabase
@@ -21,9 +22,9 @@ export const papersUploadOptions = {
       cb(null, `${Date.now()}-${randomUUID()}${extname(file.originalname)}`);
     },
   }),
-  fileFilter: (_req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
+  fileFilter: (req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
     if (file.mimetype !== 'application/pdf') {
-      cb(new BadRequestException('Dokumen paper harus berformat PDF'), false);
+      cb(new BadRequestException(t('errors.upload.paperPdf', undefined, langOf(req))), false);
       return;
     }
     cb(null, true);

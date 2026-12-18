@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { t } from '../i18n/i18n';
 
 const CODE_FORMAT = /^[a-f0-9]{32}$/;
 
@@ -12,11 +13,11 @@ export class CertificateValidationService {
   // bawah, lihat komentar di model issued_certificates (schema.prisma).
   async validate(code: string) {
     if (!CODE_FORMAT.test(code)) {
-      throw new NotFoundException('Sertifikat tidak ditemukan');
+      throw new NotFoundException(t('errors.certificates.notFound'));
     }
     const row = await this.prisma.issued_certificates.findUnique({ where: { verification_code: code } });
     if (!row || row.is_revoked) {
-      throw new NotFoundException('Sertifikat tidak ditemukan');
+      throw new NotFoundException(t('errors.certificates.notFound'));
     }
     return {
       recipientName: row.recipient_name,

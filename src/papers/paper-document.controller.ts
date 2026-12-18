@@ -1,6 +1,7 @@
 import { Controller, ForbiddenException, Get, Param, ParseUUIDPipe, Query, Res } from '@nestjs/common';
 import { verifyFileToken } from '../common/file-access-token.util';
 import { PapersService } from './papers.service';
+import { t } from '../i18n/i18n';
 
 // TANPA JwtAuthGuard — link ke sini harus bisa diklik langsung sebagai
 // <a href> (dari UI biasa MAUPUN dari file laporan CSV/Excel yang
@@ -20,7 +21,7 @@ export class PaperDocumentController {
     @Res() res: any,
   ) {
     if (!verifyFileToken(token, 'paper-document', paperId)) {
-      throw new ForbiddenException('Link tidak valid atau sudah kedaluwarsa');
+      throw new ForbiddenException(t('errors.common.invalidLink'));
     }
     const loc = await this.papersService.getDocumentDiskPath(paperId);
     // Paper hasil sync dari ocs2 lama nyimpen URL Supabase — redirect.
@@ -36,7 +37,7 @@ export class PaperDocumentController {
     @Res() res: any,
   ) {
     if (!verifyFileToken(token, 'paper-feedback', paperId)) {
-      throw new ForbiddenException('Link tidak valid atau sudah kedaluwarsa');
+      throw new ForbiddenException(t('errors.common.invalidLink'));
     }
     const loc = await this.papersService.getFeedbackLocation(paperId);
     // Feedback yang dikirim lewat ocs2 lama nyimpen URL Supabase — redirect.

@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateScheduleDto } from './dto/create-schedule.dto';
+import { t } from '../i18n/i18n';
 
 @Injectable()
 export class ScheduleService {
@@ -39,7 +40,7 @@ export class ScheduleService {
       where: { paper_id: dto.paperId },
       include: { paper_writers: { where: { role: 'presenter' } } },
     });
-    if (!paper) throw new NotFoundException('Paper tidak ditemukan');
+    if (!paper) throw new NotFoundException(t('errors.papers.notFound'));
 
     const presenter = paper.paper_writers[0];
     const [hours, minutes] = dto.scheduleTime.split(':').map(Number);

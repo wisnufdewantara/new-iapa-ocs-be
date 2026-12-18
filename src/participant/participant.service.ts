@@ -3,6 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { ConferenceService } from '../conference/conference.service';
 import { AuditLogService } from '../common/audit-log.service';
 import { participantFee } from '../payment/pricing.constant';
+import { t } from '../i18n/i18n';
 
 @Injectable()
 export class ParticipantService {
@@ -41,7 +42,7 @@ export class ParticipantService {
     const activeConferences = await this.conferenceService.findActive();
     const activeConference = activeConferences.find((c) => c.conference_id === conferenceId);
     if (!activeConference) {
-      throw new BadRequestException('Conference yang dipilih tidak aktif atau tidak ditemukan');
+      throw new BadRequestException(t('errors.conference.notActive'));
     }
 
     // Toggle per-conference buat buka/tutup pendaftaran peserta — pola sama
@@ -54,8 +55,8 @@ export class ParticipantService {
     if (registrationSetting?.setting_value === 'false') {
       throw new BadRequestException(
         activeConference.status === 'coming_soon'
-          ? 'Pendaftaran peserta untuk conference ini belum dibuka'
-          : 'Pendaftaran peserta untuk conference ini sudah ditutup',
+          ? t('errors.participant.registrationNotOpen')
+          : t('errors.participant.registrationClosed'),
       );
     }
 
@@ -63,7 +64,7 @@ export class ParticipantService {
       where: { submitter_id: userId, conference_id: conferenceId },
     });
     if (existingPaper) {
-      throw new ConflictException('Anda sudah submit paper sebagai presenter di conference ini, tidak perlu join sebagai peserta biasa');
+      throw new ConflictException(t('errors.participant.alreadyPresenter'));
     }
 
     const existing = await this.prisma.participant.findUnique({ where: { attendance_id: userId } });
@@ -95,7 +96,7 @@ export class ParticipantService {
     }
 
     if (existing.conference_id === conferenceId) {
-      throw new ConflictException('Anda sudah terdaftar sebagai peserta di conference ini');
+      throw new ConflictException(t('errors.participant.alreadyRegistered'));
     }
     // Primary key participant = user_id (warisan skema ocs2), jadi 1 akun
     // cuma bisa punya 1 baris peserta. Kalau baris itu milik conference
@@ -103,7 +104,7 @@ export class ParticipantService {
     // yang masih jalan.
     if (activeConferences.some((c) => c.conference_id === existing.conference_id)) {
       throw new ConflictException(
-        'Anda masih terdaftar sebagai peserta di conference lain yang sedang berjalan. Hubungi admin.',
+        t('errors.participant.registeredElsewhere'),
       );
     }
 

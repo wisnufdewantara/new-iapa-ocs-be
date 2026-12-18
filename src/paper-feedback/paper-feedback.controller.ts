@@ -20,6 +20,7 @@ import { RequirePermission } from '../common/permissions.decorator';
 import { verifyFileToken } from '../common/file-access-token.util';
 import { assertValidFeedbackFile, paperFeedbackUploadOptions } from '../papers/paper-feedback-upload.config';
 import { PaperFeedbackService } from './paper-feedback.service';
+import { t } from '../i18n/i18n';
 
 // Nama file asli cuma buat label tampilan (dirender sebagai teks, bukan
 // path) — tetap dibersihin dari karakter kontrol & dibatasi panjangnya.
@@ -92,7 +93,7 @@ export class PaperFeedbackFileController {
     @Res() res: any,
   ) {
     if (!verifyFileToken(token, 'feedback-message', messageId)) {
-      throw new ForbiddenException('Link tidak valid atau sudah kedaluwarsa');
+      throw new ForbiddenException(t('errors.common.invalidLink'));
     }
     const loc = await this.feedback.getMessageFileLocation(messageId);
     if (loc.kind === 'remote') return res.redirect(302, loc.url);

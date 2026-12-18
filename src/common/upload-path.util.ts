@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import { normalize, join, resolve } from 'path';
+import { t } from '../i18n/i18n';
 
 export const UPLOADS_ROOT = resolve(process.cwd(), 'uploads');
 
@@ -12,7 +13,7 @@ export function uploadUrlToDiskPath(url: string): string {
   const rel = url.replace(/^\/api\/uploads\//, '');
   const diskPath = normalize(join(UPLOADS_ROOT, rel));
   if (!diskPath.startsWith(UPLOADS_ROOT)) {
-    throw new BadRequestException('Path file tidak valid');
+    throw new BadRequestException(t('errors.upload.invalidPath'));
   }
   return diskPath;
 }
@@ -29,10 +30,10 @@ export function resolveStoredFile(url: string): StoredFileLocation {
     try {
       parsed = new URL(url);
     } catch {
-      throw new BadRequestException('URL file tidak valid');
+      throw new BadRequestException(t('errors.upload.invalidUrl'));
     }
     if (parsed.protocol !== 'https:' || !parsed.hostname.endsWith('.supabase.co')) {
-      throw new BadRequestException('URL file tidak valid');
+      throw new BadRequestException(t('errors.upload.invalidUrl'));
     }
     return { kind: 'remote', url: parsed.toString() };
   }

@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { AssignReviewerDto } from './dto/assign-reviewer.dto';
+import { t } from '../i18n/i18n';
 
 @Injectable()
 export class AssignReviewerService {
@@ -57,13 +58,13 @@ export class AssignReviewerService {
       where: { paper_id: dto.paperId },
       include: { paper_writers: { where: { role: 'presenter' } } },
     });
-    if (!paper) throw new NotFoundException('Paper tidak ditemukan');
-    if (!paper.submitter_id) throw new BadRequestException('Paper tidak punya submitter');
+    if (!paper) throw new NotFoundException(t('errors.papers.notFound'));
+    if (!paper.submitter_id) throw new BadRequestException(t('errors.assignReviewer.noSubmitter'));
 
     const existing = await this.prisma.paper_reviewer.findFirst({
       where: { paper_id: dto.paperId, reviewer_id: dto.reviewerId },
     });
-    if (existing) throw new BadRequestException('Reviewer ini sudah ditugaskan ke paper ini');
+    if (existing) throw new BadRequestException(t('errors.assignReviewer.alreadyAssigned'));
 
     const writerName = paper.paper_writers[0]
       ? `${paper.paper_writers[0].first_name} ${paper.paper_writers[0].last_name}`

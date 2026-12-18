@@ -20,6 +20,7 @@ import {
 } from './report-columns.constant';
 import { PaperFeedbackService } from '../paper-feedback/paper-feedback.service';
 import { buildCsv, buildXlsx } from './report-file.util';
+import { t } from '../i18n/i18n';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -29,7 +30,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // string jangan pernah langsung masuk header tanpa validasi format.
 function assertValidConferenceId(conferenceId?: string): void {
   if (conferenceId !== undefined && !UUID_RE.test(conferenceId)) {
-    throw new BadRequestException('conferenceId tidak valid');
+    throw new BadRequestException(t('errors.common.invalidConferenceId'));
   }
 }
 

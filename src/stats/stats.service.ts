@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConferenceService } from '../conference/conference.service';
 import { computePresenterTotal, matchSubmitterWriter } from '../payment/presenter-fee.util';
+import { TKey, t } from '../i18n/i18n';
 
 // Dashboard Keuangan + Statistik + ringkasan "perlu ditindaklanjuti".
 // SEMUA di sini read-only: total presenter yang belum dihitung (NULL)
@@ -29,18 +30,19 @@ const KNOWN_STATUSES = new Set<string>([
   'waiting for calculation',
 ]);
 
-const STATUS_ORDER: { status: StatusBucket; label: string }[] = [
-  { status: 'verified', label: 'Terverifikasi' },
-  { status: 'waiting for verification', label: 'Menunggu verifikasi' },
-  { status: 'waiting for payment', label: 'Menunggu pembayaran' },
-  { status: 'rejected', label: 'Bukti ditolak' },
-  { status: 'waiting for calculation', label: 'Menunggu perhitungan' },
-  { status: 'other', label: 'Status lain' },
+// label = key i18n, diterjemahkan saat respons dibuat (bahasa request).
+const STATUS_ORDER: { status: StatusBucket; label: TKey }[] = [
+  { status: 'verified', label: 'labels.paymentStatus.verified' },
+  { status: 'waiting for verification', label: 'labels.paymentStatus.waitingVerification' },
+  { status: 'waiting for payment', label: 'labels.paymentStatus.waitingPayment' },
+  { status: 'rejected', label: 'labels.paymentStatus.rejected' },
+  { status: 'waiting for calculation', label: 'labels.paymentStatus.waitingCalculation' },
+  { status: 'other', label: 'labels.paymentStatus.other' },
 ];
 
-const SEGMENT_LABEL: Record<Segment, string> = {
-  presenter: 'Presenter',
-  participant: 'Peserta',
+const SEGMENT_LABEL: Record<Segment, TKey> = {
+  presenter: 'labels.segments.presenter',
+  participant: 'labels.segments.participant',
 };
 
 // 'rejected' BUKAN pembatalan — tagihannya tetap berdiri (peserta bisa
@@ -195,7 +197,7 @@ export class StatsService {
       where: { conference_id: conferenceId },
       select: { conference_id: true, conference_name: true },
     });
-    if (!conf) throw new NotFoundException('Conference tidak ditemukan');
+    if (!conf) throw new NotFoundException(t('errors.conference.notFound'));
     return { id: conf.conference_id, name: conf.conference_name };
   }
 
@@ -458,7 +460,7 @@ export class StatsService {
       const verified = rows.filter((b) => b.bucket === 'verified');
       return {
         key,
-        label: SEGMENT_LABEL[key],
+        label: t(SEGMENT_LABEL[key]),
         billed: sumOf(rows),
         collected: sumOf(verified),
         awaitingVerification: sumOf(rows.filter((b) => b.bucket === 'waiting for verification')),
@@ -477,7 +479,7 @@ export class StatsService {
       const part = rows.filter((b) => b.kind === 'participant');
       return {
         status,
-        label,
+        label: t(label),
         presenterCount: pres.length,
         participantCount: part.length,
         presenterAmount: sumOf(pres),
@@ -838,7 +840,7 @@ export class StatsService {
       ]);
       items.push({
         key: 'proofs_awaiting',
-        label: 'Bukti transfer menunggu verifikasi',
+        label: t('labels.actionItems.proofsAwaiting'),
         count: team + part,
         path: '/payment/manage',
       });
@@ -855,10 +857,10 @@ export class StatsService {
       ]);
       const lastSide = new Map<string, string>();
       for (const m of messages) lastSide.set(m.paper_id, m.side);
-      items.push({ key: 'papers_waiting', label: 'Paper menunggu keputusan', count: waitingCount, path: '/papers/review' });
+      items.push({ key: 'papers_waiting', label: t('labels.actionItems.papersWaiting'), count: waitingCount, path: '/papers/review' });
       items.push({
         key: 'author_replies',
-        label: 'Balasan penulis belum dijawab',
+        label: t('labels.actionItems.authorReplies'),
         count: [...lastSide.values()].filter((s) => s === 'author').length,
         path: '/papers/review',
       });
@@ -868,12 +870,12 @@ export class StatsService {
       const count = await this.prisma.papers.count({
         where: { conference_id: { in: ids }, ...WAITING_PAPER_WHERE, paper_reviewer: { none: {} } },
       });
-      items.push({ key: 'papers_unassigned', label: 'Paper belum punya reviewer', count, path: '/papers/assign-reviewer' });
+      items.push({ key: 'papers_unassigned', label: t('labels.actionItems.papersUnassigned'), count, path: '/papers/assign-reviewer' });
     }
 
     if (canFinance) {
       const bills = ids.length ? await this.loadBills(ids) : [];
-      items.push({ key: 'unpaid', label: 'Tagihan belum dibayar', count: this.unpaidBills(bills).length, path: '/finance' });
+      items.push({ key: 'unpaid', label: t('labels.actionItems.unpaid'), count: this.unpaidBills(bills).length, path: '/finance' });
     }
 
     return { items };

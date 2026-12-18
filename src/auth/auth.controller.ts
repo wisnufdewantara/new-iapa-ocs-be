@@ -11,6 +11,7 @@ import { ChangePasswordDto } from './dto/change-password.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { UpdateLocaleDto } from './dto/update-locale.dto';
+import { t } from '../i18n/i18n';
 
 @Controller('api/auth')
 export class AuthController {
@@ -64,7 +65,7 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   changePassword(@Body() dto: ChangePasswordDto, @Req() req: any) {
     if (req.user.impersonatorId) {
-      throw new ForbiddenException('Password tidak bisa diganti saat admin login sebagai pengguna ini');
+      throw new ForbiddenException(t('errors.auth.passwordChangeWhileImpersonating'));
     }
     return this.authService.changePassword(req.user.userId, dto);
   }
@@ -77,7 +78,7 @@ export class AuthController {
   @RequirePermission('admin_gate', 'verify')
   verifyAdminGate(@Body() dto: VerifyAdminGateDto) {
     if (dto.password !== process.env.ADMIN_GATE_PASSWORD) {
-      throw new UnauthorizedException('Password admin gate salah');
+      throw new UnauthorizedException(t('errors.auth.adminGateWrong'));
     }
     return { verified: true };
   }

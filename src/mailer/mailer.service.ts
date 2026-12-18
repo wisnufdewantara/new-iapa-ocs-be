@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as nodemailer from 'nodemailer';
 import { PrismaService } from '../prisma/prisma.service';
+import { t } from '../i18n/i18n';
 
 // Baca konfigurasi SMTP live dari app_settings (bukan .env), supaya
 // perubahan dari tombol "Test SMTP" di /admin/settings langsung kepakai
@@ -46,7 +47,7 @@ export class MailerService {
   ) {
     const config = await this.getConfig();
     if (!config.host || !config.user) {
-      throw new Error('SMTP belum dikonfigurasi. Isi dulu di /admin/settings.');
+      throw new Error(t('errors.mailer.smtpNotConfigured'));
     }
 
     // Catat baris log DULU supaya dapet track_token buat pixel. Status

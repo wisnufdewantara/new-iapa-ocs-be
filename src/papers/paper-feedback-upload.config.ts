@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import { existsSync, mkdirSync, openSync, readSync, closeSync, unlinkSync } from 'fs';
 import { join } from 'path';
 import { diskStorage } from 'multer';
+import { t, langOf } from '../i18n/i18n';
 
 // File feedback reviewer (paper yang udah dikasih komentar) — fitur "Send
 // Feedback" ocs2 lama. Disimpan di BAWAH uploads/papers/ biar otomatis
@@ -29,9 +30,9 @@ export const paperFeedbackUploadOptions = {
       cb(null, `${Date.now()}-${randomUUID()}${EXT_BY_MIMETYPE[file.mimetype] ?? ''}`);
     },
   }),
-  fileFilter: (_req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
+  fileFilter: (req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
     if (!EXT_BY_MIMETYPE[file.mimetype]) {
-      cb(new BadRequestException('File feedback harus PDF, DOC, atau DOCX'), false);
+      cb(new BadRequestException(t('errors.upload.feedbackType', undefined, langOf(req))), false);
       return;
     }
     cb(null, true);
@@ -64,5 +65,5 @@ export function assertValidFeedbackFile(diskPath: string, mimetype: string): voi
   } catch {
     // udah nggak ada — aman diabaikan
   }
-  throw new BadRequestException('File feedback tidak valid atau rusak');
+  throw new BadRequestException(t('errors.upload.invalidFeedback'));
 }

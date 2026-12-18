@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import { existsSync, mkdirSync } from 'fs';
 import { extname, join } from 'path';
 import { diskStorage } from 'multer';
+import { t, langOf, TKey } from '../i18n/i18n';
 
 // Pola sama kayak poster-upload.config.ts — disk lokal server, diserve
 // balik lewat static route /api/uploads yang udah ada di main.ts.
@@ -15,9 +16,9 @@ for (const dir of [CERT_TEMPLATES_UPLOAD_DIR, CERT_SIGNATURES_UPLOAD_DIR]) {
 
 // pdf-lib cuma bisa embed PNG/JPEG (bukan SVG/WebP) — SVG juga risiko XSS
 // kalau diserve apa adanya lewat static route, jadi dibatasi di sini.
-const imageOnlyFilter = (message: string) => (_req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
+const imageOnlyFilter = (message: TKey) => (req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
   if (file.mimetype !== 'image/png' && file.mimetype !== 'image/jpeg') {
-    cb(new BadRequestException(message), false);
+    cb(new BadRequestException(t(message, undefined, langOf(req))), false);
     return;
   }
   cb(null, true);
@@ -28,7 +29,7 @@ export const designUploadOptions = {
     destination: CERT_TEMPLATES_UPLOAD_DIR,
     filename: (_req, file, cb) => cb(null, `${Date.now()}-${randomUUID()}${extname(file.originalname)}`),
   }),
-  fileFilter: imageOnlyFilter('Desain sertifikat harus berupa PNG atau JPEG'),
+  fileFilter: imageOnlyFilter('errors.upload.designImage'),
   limits: { fileSize: 10 * 1024 * 1024 },
 };
 
@@ -39,9 +40,9 @@ export const signatureUploadOptions = {
     destination: CERT_SIGNATURES_UPLOAD_DIR,
     filename: (_req, file, cb) => cb(null, `${Date.now()}-${randomUUID()}${extname(file.originalname)}`),
   }),
-  fileFilter: (_req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
+  fileFilter: (req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
     if (file.mimetype !== 'image/png') {
-      cb(new BadRequestException('Tanda tangan harus berupa PNG (transparan)'), false);
+      cb(new BadRequestException(t('errors.upload.signaturePng', undefined, langOf(req))), false);
       return;
     }
     cb(null, true);

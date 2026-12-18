@@ -7,6 +7,8 @@ const fontkit = require('@pdf-lib/fontkit');
 import { PrismaService } from '../prisma/prisma.service';
 import { MailerService } from '../mailer/mailer.service';
 import { EmailTemplateService } from '../email-template/email-template.service';
+import { t } from '../i18n/i18n';
+import { recipientLang } from '../i18n/recipient-lang';
 
 const TEMPLATE_PATH = join(process.cwd(), 'assets', 'templates', 'LoA.pdf');
 const FONT_PATH = join(process.cwd(), 'assets', 'fonts', 'Inter_18pt-SemiBold.ttf');
@@ -95,8 +97,8 @@ export class LoaService {
       where: { paper_id: paperId },
       include: { users: true, paper_writers: { orderBy: { writer_order: 'asc' } } },
     });
-    if (!paper) throw new NotFoundException('Paper tidak ditemukan');
-    if (!paper.users) throw new NotFoundException('Submitter paper tidak ditemukan');
+    if (!paper) throw new NotFoundException(t('errors.papers.notFound'));
+    if (!paper.users) throw new NotFoundException(t('errors.papers.submitterNotFound'));
     return paper;
   }
 
@@ -190,7 +192,7 @@ export class LoaService {
     const { subject, bodyHtml } = await this.emailTemplate.render('loa', {
       firstName: paper.users!.first_name,
       paperTitle: paper.paper_title,
-    });
+    }, recipientLang(paper.users));
     await this.mailer.sendMail(
       paper.users!.email,
       subject,

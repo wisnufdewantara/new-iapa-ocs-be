@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { ToggleParticipantAttendanceDto, ToggleTeamAttendanceDto } from './dto/toggle-attendance.dto';
+import { t } from '../i18n/i18n';
 
 @Injectable()
 export class AttendanceService {
@@ -38,7 +39,7 @@ export class AttendanceService {
 
   async toggleTeam(conferenceId: string, dto: ToggleTeamAttendanceDto) {
     const writer = await this.prisma.paper_writers.findUnique({ where: { writer_id: dto.writerId } });
-    if (!writer) throw new NotFoundException('Presenter tidak ditemukan');
+    if (!writer) throw new NotFoundException(t('errors.attendance.presenterNotFound'));
 
     const existing = await this.prisma.attendance.findFirst({
       where: { writer_id: dto.writerId, conference_id: conferenceId },
@@ -78,7 +79,7 @@ export class AttendanceService {
 
   async toggleParticipant(conferenceId: string, dto: ToggleParticipantAttendanceDto) {
     const participant = await this.prisma.participant.findUnique({ where: { attendance_id: dto.participantId } });
-    if (!participant) throw new NotFoundException('Peserta tidak ditemukan');
+    if (!participant) throw new NotFoundException(t('errors.participant.notFound'));
 
     const existing = await this.prisma.attendance.findFirst({
       where: { participant_id: dto.participantId, conference_id: conferenceId },

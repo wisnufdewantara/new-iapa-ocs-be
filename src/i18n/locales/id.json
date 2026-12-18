@@ -1,1 +1,297 @@
-{}
+{
+  "errors": {
+    "common": {
+      "invalidLink": "Link tidak valid atau sudah kedaluwarsa",
+      "invalidConferenceId": "conferenceId tidak valid",
+      "fileNotFound": "File tidak ditemukan",
+      "invalidLocale": "Bahasa tidak dikenal: {locale}"
+    },
+    "upload": {
+      "invalidPath": "Path file tidak valid",
+      "invalidUrl": "URL file tidak valid",
+      "invalidImage": "File gambar tidak valid atau rusak",
+      "designImage": "Desain sertifikat harus berupa PNG atau JPEG",
+      "signaturePng": "Tanda tangan harus berupa PNG (transparan)",
+      "posterImage": "Poster harus berupa gambar",
+      "paperPdf": "Dokumen paper harus berformat PDF",
+      "feedbackType": "File feedback harus PDF, DOC, atau DOCX",
+      "invalidFeedback": "File feedback tidak valid atau rusak",
+      "proofType": "Bukti transfer harus berupa PDF, PNG, atau JPEG",
+      "invalidProof": "File bukti transfer tidak valid atau rusak"
+    },
+    "auth": {
+      "passwordMismatch": "Password tidak cocok",
+      "currentPasswordWrong": "Password saat ini salah",
+      "resetLinkInvalid": "Link reset password tidak valid atau sudah kedaluwarsa. Minta link baru.",
+      "invalidCredentials": "Username/email atau password salah",
+      "passwordChangeWhileImpersonating": "Password tidak bisa diganti saat admin login sebagai pengguna ini",
+      "adminGateWrong": "Password admin gate salah"
+    },
+    "users": {
+      "notFound": "User tidak ditemukan",
+      "usernameRequired": "Username tidak boleh kosong",
+      "usernameTaken": "Username sudah dipakai",
+      "emailTaken": "Email sudah dipakai",
+      "roleNotFound": "Role \"{role}\" tidak ditemukan",
+      "deleteSelf": "Tidak bisa menghapus akun sendiri",
+      "impersonateNested": "Kembali ke akun admin dulu sebelum login sebagai pengguna lain",
+      "impersonateSelf": "Tidak bisa login sebagai diri sendiri",
+      "impersonateParticipantOnly": "Login sebagai hanya bisa ke akun Peserta"
+    },
+    "roles": {
+      "notFound": "Role tidak ditemukan",
+      "nameTaken": "Nama role sudah dipakai",
+      "systemUndeletable": "Role sistem tidak bisa dihapus",
+      "inUse": "Masih ada user dengan role ini, ganti dulu role mereka",
+      "unknownPermission": "Permission tidak dikenal: {permission}"
+    },
+    "conference": {
+      "notFound": "Conference tidak ditemukan",
+      "notActive": "Conference yang dipilih tidak aktif atau tidak ditemukan"
+    },
+    "papers": {
+      "notFound": "Paper tidak ditemukan",
+      "notYours": "Paper ini bukan milik Anda",
+      "submitterNotFound": "Submitter paper tidak ditemukan",
+      "noDocument": "Paper ini belum ada dokumennya",
+      "noFeedback": "Paper ini belum ada feedback-nya",
+      "documentRequired": "Dokumen paper wajib diupload",
+      "authorNameAffiliationRequired": "Nama dan afiliasi penulis wajib diisi",
+      "authorGenderInvalid": "Gender penulis tidak valid",
+      "authorEmailInvalid": "Email penulis tidak valid: {email}",
+      "authorPhoneInvalid": "Nomor telepon penulis tidak valid: {phone}",
+      "titleInvalid": "Judul paper tidak valid",
+      "authorsInvalid": "Data penulis tidak valid",
+      "authorsRequired": "Minimal harus ada satu penulis",
+      "submissionNotOpen": "Submission paper untuk conference ini belum dibuka",
+      "submissionClosed": "Submission paper untuk conference ini sudah ditutup"
+    },
+    "assignReviewer": {
+      "noSubmitter": "Paper tidak punya submitter",
+      "alreadyAssigned": "Reviewer ini sudah ditugaskan ke paper ini"
+    },
+    "paperFeedback": {
+      "emptyMessage": "Isi pesan atau lampirkan file",
+      "tooLong": "Pesan maksimal {max} karakter"
+    },
+    "loa": {
+      "notAccepted": "Paper kamu belum diterima atau belum ada."
+    },
+    "attendance": {
+      "presenterNotFound": "Presenter tidak ditemukan"
+    },
+    "participant": {
+      "notFound": "Peserta tidak ditemukan",
+      "dataNotFound": "Data peserta tidak ditemukan",
+      "registrationNotOpen": "Pendaftaran peserta untuk conference ini belum dibuka",
+      "registrationClosed": "Pendaftaran peserta untuk conference ini sudah ditutup",
+      "alreadyPresenter": "Anda sudah submit paper sebagai presenter di conference ini, tidak perlu join sebagai peserta biasa",
+      "alreadyRegistered": "Anda sudah terdaftar sebagai peserta di conference ini",
+      "registeredElsewhere": "Anda masih terdaftar sebagai peserta di conference lain yang sedang berjalan. Hubungi admin."
+    },
+    "certificates": {
+      "notFound": "Sertifikat tidak ditemukan",
+      "notYours": "Sertifikat ini bukan milik Anda",
+      "attendanceNotFound": "Data kehadiran tidak ditemukan",
+      "recipientIncomplete": "Data penerima sertifikat tidak lengkap",
+      "cannotSendYet": "Belum bisa dikirim: {reason}",
+      "cannotDownloadYet": "Sertifikat belum bisa diunduh",
+      "bestPaperNotSet": "Best Paper belum diatur untuk conference ini",
+      "bestPresenterNotSet": "Best Presenter belum diatur untuk conference ini"
+    },
+    "certificateTemplates": {
+      "notFound": "Template sertifikat tidak ditemukan",
+      "inUse": "Template masih dipakai di conference: {names}",
+      "publishedBoolean": "published harus true/false"
+    },
+    "emailTemplates": {
+      "unknown": "Template email \"{key}\" tidak dikenal"
+    },
+    "functionalTest": {
+      "disabled": "Functional test sedang tidak aktif."
+    },
+    "payment": {
+      "notFound": "Payment tidak ditemukan",
+      "notYours": "Payment ini bukan milik Anda",
+      "dataNotFound": "Data pembayaran tidak ditemukan.",
+      "proofRequired": "File bukti transfer wajib diupload",
+      "proofNotFound": "Bukti transfer tidak ditemukan",
+      "noProofForPayment": "Belum ada bukti transfer untuk payment ini",
+      "noProofForParticipant": "Belum ada bukti transfer untuk peserta ini",
+      "paperNeedsAuthor": "Paper harus punya minimal 1 penulis",
+      "writerNotInPaper": "Writer {writerId} bukan bagian dari paper ini",
+      "alreadyVerified": "Pembayaran ini sudah diverifikasi.",
+      "alreadyRejected": "Pembayaran ini sudah ditolak.",
+      "rejectReasonRequired": "Alasan reject wajib diisi",
+      "overrideVerified": "Pembayaran ini sudah verified. Reject dulu lewat tombol verifikasi sebelum override nominal, baru verify ulang setelah override.",
+      "amountNotCalculated": "Nominal belum bisa dihitung",
+      "invoiceNotDownloadable": "Invoice tidak bisa didownload: pembayaran belum diverifikasi atau invoice belum pernah dikirim",
+      "invoiceNotAvailable": "Invoice belum tersedia. Tunggu konfirmasi dari admin.",
+      "receiptNotAvailable": "Kuitansi hanya tersedia setelah pembayaran diverifikasi.",
+      "receiptNotSendable": "Kuitansi hanya bisa dikirim setelah pembayaran diverifikasi."
+    },
+    "mailer": {
+      "smtpNotConfigured": "SMTP belum dikonfigurasi. Isi dulu di /admin/settings."
+    },
+    "validation": {
+      "default": "{field} tidak valid",
+      "isDefined": "{field} wajib diisi",
+      "isNotEmpty": "{field} wajib diisi",
+      "isString": "{field} harus berupa teks",
+      "isEmail": "{field} harus berupa alamat email yang valid",
+      "minLength": "{field} minimal {min} karakter",
+      "maxLength": "{field} maksimal {max} karakter",
+      "length": "{field} harus terdiri dari {min}–{max} karakter",
+      "isIn": "{field} harus salah satu dari: {values}",
+      "isEnum": "{field} harus salah satu dari: {values}",
+      "isUuid": "{field} harus berupa UUID yang valid",
+      "isDateString": "{field} harus berupa tanggal yang valid",
+      "isInt": "{field} harus berupa bilangan bulat",
+      "isNumber": "{field} harus berupa angka",
+      "isNumberString": "{field} harus berupa angka",
+      "isBoolean": "{field} harus bernilai true atau false",
+      "isArray": "{field} harus berupa daftar",
+      "isObject": "{field} harus berupa objek",
+      "arrayMinSize": "{field} minimal berisi {min} item",
+      "arrayMaxSize": "{field} maksimal berisi {max} item",
+      "arrayNotEmpty": "{field} tidak boleh kosong",
+      "equals": "{field} harus bernilai {value}",
+      "matches": "Format {field} tidak valid",
+      "min": "{field} minimal {min}",
+      "max": "{field} maksimal {max}",
+      "nestedValidation": "{field} harus berupa objek yang valid",
+      "whitelistValidation": "{field} tidak diizinkan",
+      "acceptTerms": "Anda harus menyetujui Syarat dan Ketentuan"
+    },
+    "fields": {
+      "username": "Username",
+      "usernameOrEmail": "Username/email",
+      "email": "Email",
+      "password": "Password",
+      "repeatPassword": "Ulangi password",
+      "currentPassword": "Password saat ini",
+      "newPassword": "Password baru",
+      "firstName": "Nama depan",
+      "lastName": "Nama belakang",
+      "name": "Nama",
+      "gender": "Jenis kelamin",
+      "phone": "Nomor telepon",
+      "phoneNumber": "Nomor telepon",
+      "country": "Negara",
+      "affiliation": "Afiliasi",
+      "acceptTerms": "Persetujuan Syarat dan Ketentuan",
+      "locale": "Bahasa",
+      "role": "Role",
+      "token": "Token",
+      "paperTitle": "Judul paper",
+      "abstractText": "Abstrak",
+      "keywords": "Kata kunci",
+      "subTheme": "Sub-tema",
+      "subThemes": "Sub-tema",
+      "authors": "Penulis",
+      "conferenceId": "Conference",
+      "conferenceName": "Nama conference",
+      "conferenceDate": "Tanggal conference",
+      "conferenceEndDate": "Tanggal selesai conference",
+      "conferenceStatus": "Status conference",
+      "description": "Deskripsi",
+      "status": "Status",
+      "reason": "Alasan",
+      "note": "Catatan",
+      "subject": "Subjek",
+      "bodyHtml": "Isi email",
+      "totalAmount": "Total nominal",
+      "isMember": "Status member",
+      "paperId": "Paper",
+      "paperIds": "Daftar paper",
+      "reviewerId": "Reviewer",
+      "room": "Ruangan",
+      "scheduleDate": "Tanggal jadwal",
+      "scheduleTime": "Jam jadwal",
+      "sessionName": "Nama sesi",
+      "deadline": "Tenggat",
+      "to": "Email tujuan",
+      "value": "Nilai",
+      "action": "Aksi",
+      "type": "Tipe",
+      "content": "Isi"
+    }
+  },
+  "certificates": {
+    "reasons": {
+      "awaitingPresence": "Menunggu presensi (belum ditandai hadir)",
+      "awaitingPayment": "Menunggu verifikasi pembayaran",
+      "notReleased": "Sertifikat belum dirilis panitia"
+    }
+  },
+  "labels": {
+    "reviewerTeam": "Tim Reviewer",
+    "segments": {
+      "presenter": "Presenter",
+      "participant": "Peserta"
+    },
+    "paymentStatus": {
+      "verified": "Terverifikasi",
+      "waitingVerification": "Menunggu verifikasi",
+      "waitingPayment": "Menunggu pembayaran",
+      "rejected": "Bukti ditolak",
+      "waitingCalculation": "Menunggu perhitungan",
+      "other": "Status lain"
+    },
+    "actionItems": {
+      "proofsAwaiting": "Bukti transfer menunggu verifikasi",
+      "papersWaiting": "Paper menunggu keputusan",
+      "authorReplies": "Balasan penulis belum dijawab",
+      "papersUnassigned": "Paper belum punya reviewer",
+      "unpaid": "Tagihan belum dibayar"
+    }
+  },
+  "emails": {
+    "loa": {
+      "label": "Letter of Acceptance (LoA)",
+      "subject": "Letter of Acceptance — IAPA Conference",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Terlampir Letter of Acceptance untuk paper Anda: <strong>{{paperTitle}}</strong>.</p>"
+    },
+    "certificate": {
+      "label": "Sertifikat (Presenter/Peserta)",
+      "subject": "Sertifikat {{type}} Anda sudah tersedia — IAPA Conference",
+      "bodyHtml": "<p>Dear {{name}},</p><p>E-sertifikat Anda sebagai <strong>{{type}}</strong> sudah tersedia. Silakan login lalu unduh di Dashboard:</p><p><a href=\"{{dashboardLink}}\">{{dashboardLink}}</a></p>"
+    },
+    "certificate_award": {
+      "label": "Sertifikat Award (Best Paper / Best Presenter)",
+      "subject": "Sertifikat {{awardLabel}} — IAPA Conference",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Selamat! Terlampir e-sertifikat {{awardLabel}} Anda.</p>"
+    },
+    "invoice": {
+      "label": "Invoice Pembayaran",
+      "subject": "Invoice Pembayaran — IAPA Conference",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Terlampir invoice pembayaran {{description}}.</p>{{deadlineBlock}}"
+    },
+    "receipt": {
+      "label": "Kwitansi Pembayaran",
+      "subject": "Kwitansi Pembayaran — IAPA Conference",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Terlampir kwitansi sebagai bukti bahwa pembayaran {{description}} telah kami terima dan verifikasi.</p>"
+    },
+    "paper_feedback": {
+      "label": "Feedback Paper dari Tim Reviewer",
+      "subject": "Feedback Baru untuk Paper Anda — {{conferenceName}}",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Tim Reviewer mengirim feedback baru untuk paper Anda <strong>{{paperTitle}}</strong>.</p><p>Silakan login lalu lihat dan balas feedback di: <a href=\"{{threadLink}}\">{{threadLink}}</a></p>"
+    },
+    "password_reset": {
+      "label": "Reset Password",
+      "subject": "Reset Password — IAPA OCS",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Klik link berikut untuk atur ulang password Anda (berlaku 1 jam):</p><p><a href=\"{{resetLink}}\">{{resetLink}}</a></p><p>Kalau Anda tidak meminta reset password, abaikan email ini — password Anda tetap aman.</p>"
+    },
+    "vars": {
+      "invoiceForPaper": "untuk paper Anda",
+      "invoiceForParticipation": "partisipasi Anda",
+      "receiptForPaper": "untuk paper \"{paperTitle}\"",
+      "receiptForParticipation": "partisipasi Anda sebagai peserta conference",
+      "deadlineBlock": "<p><strong>Tenggat pembayaran: {deadline}</strong></p>"
+    },
+    "testSmtp": {
+      "subject": "Test SMTP — newocs",
+      "bodyHtml": "<p>Ini email percobaan dari halaman System Settings newocs. Kalau kamu menerima ini, konfigurasi SMTP sudah benar.</p>"
+    }
+  }
+}

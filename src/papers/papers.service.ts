@@ -7,6 +7,7 @@ import { AuditLogService } from '../common/audit-log.service';
 import { ConferenceService } from '../conference/conference.service';
 import { StoredFileLocation, resolveStoredFile } from '../common/upload-path.util';
 import { signFileToken } from '../common/file-access-token.util';
+import { t } from '../i18n/i18n';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^\+?\d+$/;
@@ -90,8 +91,8 @@ export class PapersService {
       where: { paper_id: paperId },
       select: { document_url: true },
     });
-    if (!paper) throw new NotFoundException('Paper tidak ditemukan');
-    if (!paper.document_url) throw new NotFoundException('Paper ini belum ada dokumennya');
+    if (!paper) throw new NotFoundException(t('errors.papers.notFound'));
+    if (!paper.document_url) throw new NotFoundException(t('errors.papers.noDocument'));
     return resolveStoredFile(paper.document_url);
   }
 
@@ -132,8 +133,8 @@ export class PapersService {
       where: { paper_id: paperId },
       select: { feedback_url: true },
     });
-    if (!paper) throw new NotFoundException('Paper tidak ditemukan');
-    if (!paper.feedback_url) throw new NotFoundException('Paper ini belum ada feedback-nya');
+    if (!paper) throw new NotFoundException(t('errors.papers.notFound'));
+    if (!paper.feedback_url) throw new NotFoundException(t('errors.papers.noFeedback'));
     return resolveStoredFile(paper.feedback_url);
   }
 
@@ -141,32 +142,32 @@ export class PapersService {
   // (nggak pakai bean-validation annotation di backend Java aslinya).
   private validateAuthor(author: AuthorInput) {
     if (!author.firstName?.trim() || !author.lastName?.trim() || !author.affiliation?.trim()) {
-      throw new BadRequestException('Nama dan afiliasi penulis wajib diisi');
+      throw new BadRequestException(t('errors.papers.authorNameAffiliationRequired'));
     }
     if (!['male', 'female', 'other'].includes(author.gender)) {
-      throw new BadRequestException('Gender penulis tidak valid');
+      throw new BadRequestException(t('errors.papers.authorGenderInvalid'));
     }
     if (!EMAIL_PATTERN.test(author.email ?? '')) {
-      throw new BadRequestException(`Email penulis tidak valid: ${author.email}`);
+      throw new BadRequestException(t('errors.papers.authorEmailInvalid', { email: author.email }));
     }
     if (!PHONE_PATTERN.test(author.phoneNumber ?? '')) {
-      throw new BadRequestException(`Nomor telepon penulis tidak valid: ${author.phoneNumber}`);
+      throw new BadRequestException(t('errors.papers.authorPhoneInvalid', { phone: author.phoneNumber }));
     }
   }
 
   async submitPaper(userId: string, dto: SubmitPaperDto, documentUrl: string) {
     if (!dto.paperTitle?.trim() || /^\d+$/.test(dto.paperTitle.trim())) {
-      throw new BadRequestException('Judul paper tidak valid');
+      throw new BadRequestException(t('errors.papers.titleInvalid'));
     }
 
     let authors: AuthorInput[];
     try {
       authors = JSON.parse(dto.authors);
     } catch {
-      throw new BadRequestException('Data penulis tidak valid');
+      throw new BadRequestException(t('errors.papers.authorsInvalid'));
     }
     if (!Array.isArray(authors) || authors.length === 0) {
-      throw new BadRequestException('Minimal harus ada satu penulis');
+      throw new BadRequestException(t('errors.papers.authorsRequired'));
     }
     authors.forEach((a) => this.validateAuthor(a));
 
@@ -178,7 +179,7 @@ export class PapersService {
     const activeConferences = await this.conferenceService.findActive();
     const activeConference = activeConferences.find((c) => c.conference_id === dto.conferenceId);
     if (!activeConference) {
-      throw new BadRequestException('Conference yang dipilih tidak aktif atau tidak ditemukan');
+      throw new BadRequestException(t('errors.conference.notActive'));
     }
 
     // Toggle per-conference buat nutup submission (mis. lewat tenggat),
@@ -191,8 +192,8 @@ export class PapersService {
     if (submissionSetting?.setting_value === 'false') {
       throw new BadRequestException(
         activeConference.status === 'coming_soon'
-          ? 'Submission paper untuk conference ini belum dibuka'
-          : 'Submission paper untuk conference ini sudah ditutup',
+          ? t('errors.papers.submissionNotOpen')
+          : t('errors.papers.submissionClosed'),
       );
     }
 

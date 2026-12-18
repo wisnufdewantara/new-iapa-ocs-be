@@ -11,6 +11,8 @@ import { CertificateTemplatesService } from '../certificate-templates/certificat
 import { CertificateRendererService } from '../certificate-templates/certificate-renderer.service';
 import { IssuedCertificatesService } from '../certificate-templates/issued-certificates.service';
 import { CERT_TYPE_KEY, CertificateType } from '../certificate-templates/certificate-types';
+import { Lang, t } from '../i18n/i18n';
+import { recipientLang, writerLang } from '../i18n/recipient-lang';
 
 const TEMPLATE_PATH = join(process.cwd(), 'assets', 'templates', 'Certificate_2026.pdf');
 const FONT_PATH = join(process.cwd(), 'assets', 'fonts', 'DMSerifDisplay-Italic.ttf');
@@ -182,7 +184,7 @@ export class CertificateService {
         conference: true,
       },
     });
-    if (!attendance) throw new NotFoundException('Data kehadiran tidak ditemukan');
+    if (!attendance) throw new NotFoundException(t('errors.certificates.attendanceNotFound'));
 
     const conferenceId = attendance.conference_id;
     const conferenceName = attendance.conference?.conference_name ?? '';
@@ -216,7 +218,7 @@ export class CertificateService {
         conferenceDate,
       };
     }
-    throw new NotFoundException('Data penerima sertifikat tidak lengkap');
+    throw new NotFoundException(t('errors.certificates.recipientIncomplete'));
   }
 
   // Syarat sertifikat boleh diunduh sendiri / dinotifikasi (keputusan
@@ -236,9 +238,9 @@ export class CertificateService {
         participant: { select: { payment_status: true, conference_id: true } },
       },
     });
-    if (!a) throw new NotFoundException('Data kehadiran tidak ditemukan');
+    if (!a) throw new NotFoundException(t('errors.certificates.attendanceNotFound'));
     const type: CertificateType = a.writer_id ? 'Presenter' : 'Participant';
-    if (!a.presence) return { eligible: false, reason: 'Menunggu presensi (belum ditandai hadir)', type };
+    if (!a.presence) return { eligible: false, reason: t('certificates.reasons.awaitingPresence'), type };
 
     let paid = false;
     if (a.writer_id) {
@@ -249,20 +251,34 @@ export class CertificateService {
     } else {
       paid = a.participant?.payment_status === 'verified' && a.participant?.conference_id === a.conference_id;
     }
-    if (!paid) return { eligible: false, reason: 'Menunggu verifikasi pembayaran', type };
+    if (!paid) return { eligible: false, reason: t('certificates.reasons.awaitingPayment'), type };
 
     const mapping = a.conference_id
       ? await this.prisma.conference_certificate_templates.findUnique({
           where: { conference_id_cert_type: { conference_id: a.conference_id, cert_type: CERT_TYPE_KEY[type] } },
         })
       : null;
-    if (!mapping) return { eligible: false, reason: 'Sertifikat belum dirilis panitia', type };
+    if (!mapping) return { eligible: false, reason: t('certificates.reasons.notReleased'), type };
     // Template udah dipetakan belum tentu udah final — baru boleh diunduh
     // kalau panitia klik Publish (Pengaturan Sertifikat → Pemetaan Conference).
     if (!(await this.templates.isPublished(a.conference_id as string))) {
-      return { eligible: false, reason: 'Sertifikat belum dirilis panitia', type };
+      return { eligible: false, reason: t('certificates.reasons.notReleased'), type };
     }
     return { eligible: true, reason: null, type };
+  }
+
+  // Bahasa penerima email sertifikat: presenter (paper_writers, belum tentu
+  // punya akun) → lihat writerLang; peserta biasa → akun usernya.
+  private async attendanceLang(attendanceId: string): Promise<Lang> {
+    const a = await this.prisma.attendance.findUnique({
+      where: { id: attendanceId },
+      select: {
+        paper_writers: { select: { user_id: true, paper_id: true } },
+        participant: { select: { users: { select: { locale: true, country: true } } } },
+      },
+    });
+    if (a?.paper_writers) return writerLang(this.prisma, a.paper_writers);
+    return recipientLang(a?.participant?.users);
   }
 
   private dashboardLink(): string {
@@ -276,12 +292,12 @@ export class CertificateService {
   async send(attendanceId: string, type: CertificateType) {
     const recipient = await this.attendanceRecipient(attendanceId);
     const elig = await this.eligibility(attendanceId);
-    if (!elig.eligible) throw new BadRequestException(`Belum bisa dikirim: ${elig.reason}`);
-    const { subject, bodyHtml } = await this.emailTemplate.render('certificate', {
-      name: recipient.name,
-      type,
-      dashboardLink: this.dashboardLink(),
-    });
+    if (!elig.eligible) throw new BadRequestException(t('errors.certificates.cannotSendYet', { reason: elig.reason }));
+    const { subject, bodyHtml } = await this.emailTemplate.render(
+      'certificate',
+      { name: recipient.name, type, dashboardLink: this.dashboardLink() },
+      await this.attendanceLang(attendanceId),
+    );
     await this.mailer.sendMail(recipient.email, subject, bodyHtml, undefined, {
       type: 'certificate',
       relatedId: attendanceId,
@@ -389,7 +405,7 @@ export class CertificateService {
         : null;
       const elig = att
         ? await this.eligibility(att.id)
-        : { eligible: false, reason: 'Menunggu presensi (belum ditandai hadir)' };
+        : { eligible: false, reason: t('certificates.reasons.awaitingPresence') };
       out.push({
         attendanceId: att?.id ?? null,
         type: c.type,
@@ -416,9 +432,9 @@ export class CertificateService {
       (a.participant_id === userId ||
         a.paper_writers?.user_id === userId ||
         (!!a.paper_writers && a.paper_writers.email.toLowerCase() === user.email.toLowerCase()));
-    if (!owns) throw new ForbiddenException('Sertifikat ini bukan milik Anda');
+    if (!owns) throw new ForbiddenException(t('errors.certificates.notYours'));
     const elig = await this.eligibility(attendanceId);
-    if (!elig.eligible) throw new BadRequestException(elig.reason ?? 'Sertifikat belum bisa diunduh');
+    if (!elig.eligible) throw new BadRequestException(elig.reason ?? t('errors.certificates.cannotDownloadYet'));
     const recipient = await this.attendanceRecipient(attendanceId);
     return this.renderFor(recipient, elig.type);
   }
@@ -436,12 +452,12 @@ export class CertificateService {
         paper_writers: { include: { papers: true } },
       },
     });
-    if (!conference) throw new NotFoundException('Conference tidak ditemukan');
+    if (!conference) throw new NotFoundException(t('errors.conference.notFound'));
 
     if (award === 'best_paper') {
       const presenter = conference.papers_conference_best_paperTopapers?.paper_writers[0];
       const bestPaper = conference.papers_conference_best_paperTopapers;
-      if (!presenter || !bestPaper) throw new NotFoundException('Best Paper belum diatur untuk conference ini');
+      if (!presenter || !bestPaper) throw new NotFoundException(t('errors.certificates.bestPaperNotSet'));
       const recipient: ResolvedRecipient = {
         name: `${presenter.first_name} ${presenter.last_name}`,
         email: presenter.email,
@@ -455,10 +471,11 @@ export class CertificateService {
         conferenceDate: conference.conference_date,
       };
       const pdfBytes = await this.renderFor(recipient, 'Best Paper');
-      const { subject, bodyHtml } = await this.emailTemplate.render('certificate_award', {
-        firstName: presenter.first_name,
-        awardLabel: 'Best Paper',
-      });
+      const { subject, bodyHtml } = await this.emailTemplate.render(
+        'certificate_award',
+        { firstName: presenter.first_name, awardLabel: 'Best Paper' },
+        await writerLang(this.prisma, presenter),
+      );
       await this.mailer.sendMail(
         presenter.email,
         subject,
@@ -469,7 +486,7 @@ export class CertificateService {
       await this.prisma.conference.update({ where: { conference_id: conferenceId }, data: { paper_certificate_sent: true } });
     } else {
       const writer = conference.paper_writers;
-      if (!writer) throw new NotFoundException('Best Presenter belum diatur untuk conference ini');
+      if (!writer) throw new NotFoundException(t('errors.certificates.bestPresenterNotSet'));
       const recipient: ResolvedRecipient = {
         name: `${writer.first_name} ${writer.last_name}`,
         email: writer.email,
@@ -483,10 +500,11 @@ export class CertificateService {
         conferenceDate: conference.conference_date,
       };
       const pdfBytes = await this.renderFor(recipient, 'Best Presenter');
-      const { subject, bodyHtml } = await this.emailTemplate.render('certificate_award', {
-        firstName: writer.first_name,
-        awardLabel: 'Best Presenter',
-      });
+      const { subject, bodyHtml } = await this.emailTemplate.render(
+        'certificate_award',
+        { firstName: writer.first_name, awardLabel: 'Best Presenter' },
+        await writerLang(this.prisma, writer),
+      );
       await this.mailer.sendMail(
         writer.email,
         subject,

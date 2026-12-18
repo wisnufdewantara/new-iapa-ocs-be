@@ -4,6 +4,7 @@ import * as bcrypt from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuditLogService } from '../common/audit-log.service';
 import { CreateUserDto } from './dto/create-user.dto';
+import { t } from '../i18n/i18n';
 
 @Injectable()
 export class UsersService {
@@ -19,13 +20,13 @@ export class UsersService {
   // lain), nggak bisa berantai, umur 1 jam, dan tercatat di audit log.
   async impersonate(targetUserId: string, actorUserId: string, actorImpersonatorId?: string) {
     if (actorImpersonatorId) {
-      throw new ForbiddenException('Kembali ke akun admin dulu sebelum login sebagai pengguna lain');
+      throw new ForbiddenException(t('errors.users.impersonateNested'));
     }
-    if (targetUserId === actorUserId) throw new BadRequestException('Tidak bisa login sebagai diri sendiri');
+    if (targetUserId === actorUserId) throw new BadRequestException(t('errors.users.impersonateSelf'));
     const user = await this.prisma.users.findUnique({ where: { user_id: targetUserId } });
-    if (!user) throw new NotFoundException('User tidak ditemukan');
+    if (!user) throw new NotFoundException(t('errors.users.notFound'));
     if (user.role !== 'Peserta') {
-      throw new ForbiddenException('Login sebagai hanya bisa ke akun Peserta');
+      throw new ForbiddenException(t('errors.users.impersonateParticipantOnly'));
     }
 
     await this.auditLog.log(actorUserId, 'impersonate_user', 'users', user.user_id, user.username);
@@ -76,18 +77,18 @@ export class UsersService {
     // Trim sama seperti registrasi (lihat AuthService.register).
     const username = dto.username.trim();
     const email = dto.email.trim();
-    if (!username) throw new BadRequestException('Username tidak boleh kosong');
+    if (!username) throw new BadRequestException(t('errors.users.usernameRequired'));
 
     const existingUsername = await this.prisma.users.findUnique({ where: { username } });
-    if (existingUsername) throw new ConflictException('Username sudah dipakai');
+    if (existingUsername) throw new ConflictException(t('errors.users.usernameTaken'));
 
     const existingEmail = await this.prisma.users.findFirst({
       where: { email: { equals: email, mode: 'insensitive' } },
     });
-    if (existingEmail) throw new ConflictException('Email sudah dipakai');
+    if (existingEmail) throw new ConflictException(t('errors.users.emailTaken'));
 
     const roleExists = await this.prisma.roles.findUnique({ where: { name: dto.role } });
-    if (!roleExists) throw new NotFoundException(`Role "${dto.role}" tidak ditemukan`);
+    if (!roleExists) throw new NotFoundException(t('errors.users.roleNotFound', { role: dto.role }));
 
     const hashedPassword = await bcrypt.hash(dto.password, 10);
     const user = await this.prisma.users.create({
@@ -127,7 +128,7 @@ export class UsersService {
         photo_url: true,
       },
     });
-    if (!user) throw new NotFoundException('User tidak ditemukan');
+    if (!user) throw new NotFoundException(t('errors.users.notFound'));
 
     const conferenceName = { conference_papers_conference_idToconference: { select: { conference_name: true } } };
     const [papers, participant, payments, coAuthored] = await Promise.all([
@@ -208,10 +209,10 @@ export class UsersService {
 
   async remove(userId: string, actorUserId: string) {
     if (userId === actorUserId) {
-      throw new BadRequestException('Tidak bisa menghapus akun sendiri');
+      throw new BadRequestException(t('errors.users.deleteSelf'));
     }
     const user = await this.prisma.users.findUnique({ where: { user_id: userId } });
-    if (!user) throw new NotFoundException('User tidak ditemukan');
+    if (!user) throw new NotFoundException(t('errors.users.notFound'));
 
     // Hapus user ini mengikutsertakan (cascade) paper, payment, participant,
     // dan penugasan reviewer terkait — semua relasi ke users di schema.prisma
@@ -224,10 +225,10 @@ export class UsersService {
 
   async updateRole(userId: string, role: string, actorUserId?: string) {
     const user = await this.prisma.users.findUnique({ where: { user_id: userId } });
-    if (!user) throw new NotFoundException('User tidak ditemukan');
+    if (!user) throw new NotFoundException(t('errors.users.notFound'));
 
     const roleExists = await this.prisma.roles.findUnique({ where: { name: role } });
-    if (!roleExists) throw new NotFoundException(`Role "${role}" tidak ditemukan`);
+    if (!roleExists) throw new NotFoundException(t('errors.users.roleNotFound', { role }));
 
     const updated = await this.prisma.users.update({
       where: { user_id: userId },

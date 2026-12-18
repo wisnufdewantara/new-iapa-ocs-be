@@ -8,7 +8,8 @@ import { EmailTemplateService } from '../email-template/email-template.service';
 import { RegisterDto } from './dto/register.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
-import { requestLang, type Lang } from '../i18n/i18n';
+import { requestLang, t, type Lang } from '../i18n/i18n';
+import { recipientLang } from '../i18n/recipient-lang';
 
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 jam
 
@@ -71,7 +72,7 @@ export class AuthService {
   // (di Java lama field role di request itu ada tapi nggak pernah dipakai).
   async register(dto: RegisterDto) {
     if (dto.password !== dto.repeatPassword) {
-      throw new BadRequestException('Passwords do not match');
+      throw new BadRequestException(t('errors.auth.passwordMismatch'));
     }
 
     // Spasi di awal/akhir username & email dibuang — login nge-trim
@@ -79,15 +80,15 @@ export class AuthService {
     // pernah cocok (kasus nyata: 12 akun nggak bisa login pakai username).
     const username = dto.username.trim();
     const email = dto.email.trim();
-    if (!username) throw new BadRequestException('Username tidak boleh kosong');
+    if (!username) throw new BadRequestException(t('errors.users.usernameRequired'));
 
     const existingUsername = await this.prisma.users.findUnique({ where: { username } });
-    if (existingUsername) throw new ConflictException('Username already exists');
+    if (existingUsername) throw new ConflictException(t('errors.users.usernameTaken'));
 
     const existingEmail = await this.prisma.users.findFirst({
       where: { email: { equals: email, mode: 'insensitive' } },
     });
-    if (existingEmail) throw new ConflictException('Email already exists');
+    if (existingEmail) throw new ConflictException(t('errors.users.emailTaken'));
 
     const hashedPassword = await bcrypt.hash(dto.password, 10);
 
@@ -139,10 +140,10 @@ export class AuthService {
 
   async changePassword(userId: string, dto: ChangePasswordDto) {
     const user = await this.prisma.users.findUnique({ where: { user_id: userId } });
-    if (!user) throw new BadRequestException('User tidak ditemukan');
+    if (!user) throw new BadRequestException(t('errors.users.notFound'));
 
     const valid = await bcrypt.compare(dto.currentPassword, user.password);
-    if (!valid) throw new UnauthorizedException('Password saat ini salah');
+    if (!valid) throw new UnauthorizedException(t('errors.auth.currentPasswordWrong'));
 
     const hashedPassword = await bcrypt.hash(dto.newPassword, 10);
     await this.prisma.users.update({
@@ -178,7 +179,7 @@ export class AuthService {
     const { subject, bodyHtml } = await this.emailTemplate.render('password_reset', {
       firstName: user.first_name,
       resetLink,
-    });
+    }, recipientLang(user));
     try {
       await this.mailer.sendMail(user.email, subject, bodyHtml, undefined, { type: 'password_reset', relatedId: user.user_id });
     } catch (err: any) {
@@ -194,7 +195,7 @@ export class AuthService {
   async resetPassword(token: string, newPassword: string) {
     const row = await this.prisma.password_reset_tokens.findUnique({ where: { token } });
     if (!row || row.used_at || row.expires_at < new Date()) {
-      throw new BadRequestException('Link reset password tidak valid atau sudah kedaluwarsa. Minta link baru.');
+      throw new BadRequestException(t('errors.auth.resetLinkInvalid'));
     }
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
@@ -227,7 +228,7 @@ export class AuthService {
         break;
       }
     }
-    if (!user) throw new UnauthorizedException('Username/email atau password salah');
+    if (!user) throw new UnauthorizedException(t('errors.auth.invalidCredentials'));
 
     const payload = {
       sub: user.user_id,

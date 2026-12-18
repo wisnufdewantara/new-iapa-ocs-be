@@ -3,6 +3,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { PermissionsGuard } from '../common/permissions.guard';
 import { RequirePermission } from '../common/permissions.decorator';
 import { StatsService } from './stats.service';
+import { t } from '../i18n/i18n';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -10,7 +11,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // tetap divalidasi formatnya — sama kayak report.controller.ts.
 function assertValidConferenceId(conferenceId?: string): void {
   if (conferenceId !== undefined && !UUID_RE.test(conferenceId)) {
-    throw new BadRequestException('conferenceId tidak valid');
+    throw new BadRequestException(t('errors.common.invalidConferenceId'));
   }
 }
 

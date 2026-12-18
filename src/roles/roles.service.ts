@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { PrismaService } from '../prisma/prisma.service';
 import { AuditLogService } from '../common/audit-log.service';
 import { PERMISSION_CATALOG } from './permission-catalog.constant';
+import { t } from '../i18n/i18n';
 
 @Injectable()
 export class RolesService {
@@ -16,7 +17,7 @@ export class RolesService {
 
   async create(name: string, actorUserId?: string) {
     const existing = await this.prisma.roles.findFirst({ where: { name: { equals: name, mode: 'insensitive' } } });
-    if (existing) throw new ConflictException('Nama role sudah dipakai');
+    if (existing) throw new ConflictException(t('errors.roles.nameTaken'));
     const created = await this.prisma.roles.create({ data: { name, is_system: false } });
     await this.auditLog.log(actorUserId, 'create_role', 'roles', created.id, name);
     return created;
@@ -24,10 +25,10 @@ export class RolesService {
 
   async remove(roleId: string, actorUserId?: string) {
     const role = await this.prisma.roles.findUnique({ where: { id: roleId } });
-    if (!role) throw new NotFoundException('Role tidak ditemukan');
-    if (role.is_system) throw new ConflictException('Role sistem tidak bisa dihapus');
+    if (!role) throw new NotFoundException(t('errors.roles.notFound'));
+    if (role.is_system) throw new ConflictException(t('errors.roles.systemUndeletable'));
     const stillUsed = await this.prisma.users.findFirst({ where: { role: role.name } });
-    if (stillUsed) throw new ConflictException('Masih ada user dengan role ini, ganti dulu role mereka');
+    if (stillUsed) throw new ConflictException(t('errors.roles.inUse'));
     await this.prisma.roles.delete({ where: { id: roleId } });
     await this.auditLog.log(actorUserId, 'delete_role', 'roles', roleId, role.name);
     return { deleted: true };
@@ -35,14 +36,14 @@ export class RolesService {
 
   async menuItems(roleId: string) {
     const role = await this.prisma.roles.findUnique({ where: { id: roleId } });
-    if (!role) throw new NotFoundException('Role tidak ditemukan');
+    if (!role) throw new NotFoundException(t('errors.roles.notFound'));
     const rows = await this.prisma.role_menu_items.findMany({ where: { role_id: roleId } });
     return rows.map((r) => r.menu_key);
   }
 
   async setMenuItems(roleId: string, menuKeys: string[], actorUserId?: string) {
     const role = await this.prisma.roles.findUnique({ where: { id: roleId } });
-    if (!role) throw new NotFoundException('Role tidak ditemukan');
+    if (!role) throw new NotFoundException(t('errors.roles.notFound'));
     await this.prisma.$transaction([
       this.prisma.role_menu_items.deleteMany({ where: { role_id: roleId } }),
       this.prisma.role_menu_items.createMany({
@@ -62,7 +63,7 @@ export class RolesService {
 
   async permissions(roleId: string) {
     const role = await this.prisma.roles.findUnique({ where: { id: roleId } });
-    if (!role) throw new NotFoundException('Role tidak ditemukan');
+    if (!role) throw new NotFoundException(t('errors.roles.notFound'));
     const rows = await this.prisma.role_permissions.findMany({ where: { role_id: roleId } });
     return rows.map((r) => ({ module: r.module, action: r.action }));
   }
@@ -73,10 +74,10 @@ export class RolesService {
     actorUserId?: string,
   ) {
     const role = await this.prisma.roles.findUnique({ where: { id: roleId } });
-    if (!role) throw new NotFoundException('Role tidak ditemukan');
+    if (!role) throw new NotFoundException(t('errors.roles.notFound'));
     for (const { module, action } of permissions) {
       if (!PERMISSION_CATALOG[module]?.includes(action)) {
-        throw new BadRequestException(`Permission tidak dikenal: ${module}:${action}`);
+        throw new BadRequestException(t('errors.roles.unknownPermission', { permission: `${module}:${action}` }));
       }
     }
     await this.prisma.$transaction([

@@ -26,6 +26,7 @@ import { OverrideParticipantDto } from './dto/override-participant.dto';
 import { UpdatePaymentTypeDto } from './dto/update-payment-type.dto';
 import { paymentProofUploadOptions } from './payment-upload.config';
 import { assertValidProofFile } from './payment-proof-file.util';
+import { t } from '../i18n/i18n';
 
 @Controller('api/payment')
 @UseGuards(JwtAuthGuard, PermissionsGuard)
@@ -101,7 +102,7 @@ export class PaymentController {
     @Body('senderName') senderName?: string,
     @Body('transferDate') transferDate?: string,
   ) {
-    if (!file) throw new BadRequestException('File bukti transfer wajib diupload');
+    if (!file) throw new BadRequestException(t('errors.payment.proofRequired'));
     await assertValidProofFile(file.path, file.mimetype);
     return this.paymentService.adminUploadTeamProof(
       paymentId,
@@ -122,7 +123,7 @@ export class PaymentController {
     @Body('senderName') senderName?: string,
     @Body('transferDate') transferDate?: string,
   ) {
-    if (!file) throw new BadRequestException('File bukti transfer wajib diupload');
+    if (!file) throw new BadRequestException(t('errors.payment.proofRequired'));
     await assertValidProofFile(file.path, file.mimetype);
     return this.paymentService.adminUploadParticipantProof(
       attendanceId,

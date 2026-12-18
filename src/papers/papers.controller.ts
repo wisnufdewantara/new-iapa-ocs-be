@@ -22,6 +22,7 @@ import { UpdatePaperStatusDto } from './dto/update-paper-status.dto';
 import { UpdatePaperStatusBulkDto } from './dto/update-paper-status-bulk.dto';
 import { SubmitPaperDto } from './dto/submit-paper.dto';
 import { papersUploadOptions } from './papers-upload.config';
+import { t } from '../i18n/i18n';
 
 @Controller('api/papers')
 @UseGuards(JwtAuthGuard, PermissionsGuard)
@@ -45,7 +46,7 @@ export class PapersController {
   @UseInterceptors(FileInterceptor('document', papersUploadOptions))
   submitPaper(@Req() req: any, @Body() dto: SubmitPaperDto, @UploadedFile() file: Express.Multer.File) {
     if (!file) {
-      throw new BadRequestException('Dokumen paper wajib diupload');
+      throw new BadRequestException(t('errors.papers.documentRequired'));
     }
     const documentUrl = `/api/uploads/papers/${file.filename}`;
     return this.papersService.submitPaper((req.user as { userId: string }).userId, dto, documentUrl);

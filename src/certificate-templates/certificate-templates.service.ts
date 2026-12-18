@@ -7,6 +7,7 @@ import { readImageMeta } from './certificate-file.util';
 import { UpdateCertificateTemplateDto } from './dto/update-certificate-template.dto';
 import { UpdateTemplateMappingsDto } from './dto/update-template-mappings.dto';
 import type { CertType } from './certificate-types';
+import { t } from '../i18n/i18n';
 
 const MAPPING_KEY_TO_CERT_TYPE: Record<keyof UpdateTemplateMappingsDto, CertType> = {
   participant: 'participant',
@@ -41,15 +42,15 @@ export class CertificateTemplatesService {
   }
 
   async findOne(id: string) {
-    const t = await this.prisma.certificate_templates.findUnique({
+    const tpl = await this.prisma.certificate_templates.findUnique({
       where: { id },
       include: {
         certificate_template_signers: { orderBy: { slot: 'asc' } },
         certificate_template_placeholders: { orderBy: { slot: 'asc' } },
       },
     });
-    if (!t) throw new NotFoundException('Template sertifikat tidak ditemukan');
-    return this.toDetail(t);
+    if (!tpl) throw new NotFoundException(t('errors.certificateTemplates.notFound'));
+    return this.toDetail(tpl);
   }
 
   async create(dto: { name: string; description?: string }, file: Express.Multer.File) {
@@ -87,7 +88,7 @@ export class CertificateTemplatesService {
 
   async update(id: string, dto: UpdateCertificateTemplateDto, actorUserId?: string) {
     const existing = await this.prisma.certificate_templates.findUnique({ where: { id } });
-    if (!existing) throw new NotFoundException('Template sertifikat tidak ditemukan');
+    if (!existing) throw new NotFoundException(t('errors.certificateTemplates.notFound'));
 
     const { signers, placeholders, ...rest } = dto;
     const data: Record<string, unknown> = {};
@@ -168,7 +169,7 @@ export class CertificateTemplatesService {
 
   async replaceDesign(id: string, file: Express.Multer.File) {
     const existing = await this.prisma.certificate_templates.findUnique({ where: { id } });
-    if (!existing) throw new NotFoundException('Template sertifikat tidak ditemukan');
+    if (!existing) throw new NotFoundException(t('errors.certificateTemplates.notFound'));
     const meta = await readImageMeta(file.path, file.mimetype);
     const prevAspect = existing.design_width_px / existing.design_height_px;
     const newAspect = meta.width / meta.height;
@@ -186,7 +187,7 @@ export class CertificateTemplatesService {
 
   async upsertSignerImage(id: string, slot: number, file: Express.Multer.File) {
     const template = await this.prisma.certificate_templates.findUnique({ where: { id } });
-    if (!template) throw new NotFoundException('Template sertifikat tidak ditemukan');
+    if (!template) throw new NotFoundException(t('errors.certificateTemplates.notFound'));
     const meta = await readImageMeta(file.path, file.mimetype);
     const imageUrl = `/api/uploads/certificate-signatures/${file.filename}`;
     await this.prisma.certificate_template_signers.upsert({
@@ -225,7 +226,7 @@ export class CertificateTemplatesService {
       where: { id },
       include: { certificate_template_signers: true, certificate_template_placeholders: true },
     });
-    if (!source) throw new NotFoundException('Template sertifikat tidak ditemukan');
+    if (!source) throw new NotFoundException(t('errors.certificateTemplates.notFound'));
 
     const {
       id: _id,
@@ -257,7 +258,7 @@ export class CertificateTemplatesService {
     });
     if (mappings.length) {
       const names = mappings.map((m) => m.conference.conference_name).join(', ');
-      throw new ConflictException(`Template masih dipakai di conference: ${names}`);
+      throw new ConflictException(t('errors.certificateTemplates.inUse', { names }));
     }
     await this.prisma.certificate_templates.delete({ where: { id } });
     await this.auditLog.log(undefined, 'certificate_template_delete', 'certificate_templates', id);
@@ -349,15 +350,15 @@ export class CertificateTemplatesService {
   }
 
   async renderPreviewTemplate(id: string) {
-    const t = await this.prisma.certificate_templates.findUnique({
+    const tpl = await this.prisma.certificate_templates.findUnique({
       where: { id },
       include: {
         certificate_template_signers: { orderBy: { slot: 'asc' } },
         certificate_template_placeholders: { orderBy: { slot: 'asc' } },
       },
     });
-    if (!t) throw new NotFoundException('Template sertifikat tidak ditemukan');
-    return t;
+    if (!tpl) throw new NotFoundException(t('errors.certificateTemplates.notFound'));
+    return tpl;
   }
 
   private toSnake(camel: string) {

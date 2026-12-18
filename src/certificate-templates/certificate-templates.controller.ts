@@ -29,6 +29,7 @@ import { designUploadOptions, signatureUploadOptions } from './certificate-templ
 import { CreateCertificateTemplateDto } from './dto/create-certificate-template.dto';
 import { UpdateCertificateTemplateDto } from './dto/update-certificate-template.dto';
 import { UpdateTemplateMappingsDto } from './dto/update-template-mappings.dto';
+import { t } from '../i18n/i18n';
 
 @Controller('api/certificate-templates')
 @UseGuards(JwtAuthGuard, PermissionsGuard)
@@ -66,7 +67,7 @@ export class CertificateTemplatesController {
     @Body('published') published: unknown,
     @Req() req: any,
   ) {
-    if (typeof published !== 'boolean') throw new BadRequestException('published harus true/false');
+    if (typeof published !== 'boolean') throw new BadRequestException(t('errors.certificateTemplates.publishedBoolean'));
     return this.templates.setPublished(conferenceId, published, (req.user as { userId: string }).userId);
   }
 

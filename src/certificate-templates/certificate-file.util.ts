@@ -1,6 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import { readFileSync } from 'fs';
 import { PDFDocument } from 'pdf-lib';
+import { t } from '../i18n/i18n';
 
 export { uploadUrlToDiskPath } from '../common/upload-path.util';
 
@@ -14,6 +15,6 @@ export async function readImageMeta(diskPath: string, mimetype: string): Promise
     const image = mimetype === 'image/png' ? await probe.embedPng(bytes) : await probe.embedJpg(bytes);
     return { width: image.width, height: image.height };
   } catch {
-    throw new BadRequestException('File gambar tidak valid atau rusak');
+    throw new BadRequestException(t('errors.upload.invalidImage'));
   }
 }

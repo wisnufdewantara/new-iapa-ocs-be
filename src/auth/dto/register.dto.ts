@@ -45,6 +45,7 @@ export class RegisterDto {
   // Satu-satunya field yang nggak ada di DTO ocs2 lama — persetujuan S&K
   // (termasuk kebijakan non-refundable) dicek di server juga, bukan cuma
   // checkbox di FE yang bisa dilewati kalau API dipanggil langsung.
-  @Equals(true, { message: 'Anda harus menyetujui Syarat dan Ketentuan' })
+  // message = key i18n, diterjemahkan oleh i18nValidationExceptionFactory.
+  @Equals(true, { message: 'errors.validation.acceptTerms' })
   acceptTerms: boolean;
 }

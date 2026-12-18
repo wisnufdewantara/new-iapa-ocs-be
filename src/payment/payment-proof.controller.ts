@@ -2,6 +2,7 @@ import { Controller, ForbiddenException, Get, Param, ParseUUIDPipe, Query, Res }
 import { verifyFileToken } from '../common/file-access-token.util';
 import { StoredFileLocation } from '../common/upload-path.util';
 import { PaymentService, contentTypeForPath } from './payment.service';
+import { t } from '../i18n/i18n';
 
 // File lokal di-stream, bukti lama dari Supabase di-redirect (lihat
 // resolveStoredFile) — token udah dicek sebelum ini dipanggil.
@@ -30,7 +31,7 @@ export class PaymentProofController {
     @Res() res: any,
   ) {
     if (!verifyFileToken(token, 'team-proof', paymentId)) {
-      throw new ForbiddenException('Link tidak valid atau sudah kedaluwarsa');
+      throw new ForbiddenException(t('errors.common.invalidLink'));
     }
     sendStoredFile(res, await this.paymentService.getTeamProofDiskPath(paymentId));
   }
@@ -44,7 +45,7 @@ export class PaymentProofController {
     @Res() res: any,
   ) {
     if (!verifyFileToken(token, 'team-proof-by-id', proofId)) {
-      throw new ForbiddenException('Link tidak valid atau sudah kedaluwarsa');
+      throw new ForbiddenException(t('errors.common.invalidLink'));
     }
     sendStoredFile(res, await this.paymentService.getTeamProofDiskPathByProofId(proofId));
   }
@@ -56,7 +57,7 @@ export class PaymentProofController {
     @Res() res: any,
   ) {
     if (!verifyFileToken(token, 'participant-proof', attendanceId)) {
-      throw new ForbiddenException('Link tidak valid atau sudah kedaluwarsa');
+      throw new ForbiddenException(t('errors.common.invalidLink'));
     }
     sendStoredFile(res, await this.paymentService.getParticipantProofDiskPath(attendanceId));
   }

@@ -1,6 +1,7 @@
 import { ForbiddenException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { UpsertFunctionalTestResultDto } from './dto/upsert-result.dto';
+import { t } from '../i18n/i18n';
 
 const SETTING_KEY = 'functional_test.enabled';
 
@@ -28,12 +29,12 @@ export class FunctionalTestService {
   }
 
   async listResults() {
-    if (!(await this.isEnabled())) throw new ForbiddenException('Functional test sedang tidak aktif.');
+    if (!(await this.isEnabled())) throw new ForbiddenException(t('errors.functionalTest.disabled'));
     return this.prisma.functional_test_result.findMany({ orderBy: { test_id: 'asc' } });
   }
 
   async upsertResult(dto: UpsertFunctionalTestResultDto) {
-    if (!(await this.isEnabled())) throw new ForbiddenException('Functional test sedang tidak aktif.');
+    if (!(await this.isEnabled())) throw new ForbiddenException(t('errors.functionalTest.disabled'));
     return this.prisma.functional_test_result.upsert({
       where: { test_id: dto.testId },
       create: { test_id: dto.testId, status: dto.status, note: dto.note, tester: dto.tester },

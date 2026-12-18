@@ -1,6 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import { readFileSync, unlinkSync } from 'fs';
 import { PDFDocument } from 'pdf-lib';
+import { t } from '../i18n/i18n';
 
 // Validasi ISI file bukti transfer SETELAH ditulis ke disk oleh multer —
 // file.mimetype yang dipakai fileFilter cuma klaim client (gampang
@@ -29,6 +30,6 @@ export async function assertValidProofFile(diskPath: string, mimetype: string): 
     } catch {
       // file udah kehapus/nggak ada — aman diabaikan
     }
-    throw new BadRequestException('File bukti transfer tidak valid atau rusak');
+    throw new BadRequestException(t('errors.upload.invalidProof'));
   }
 }

@@ -76,3 +76,18 @@ export function t(key: TKey, params?: TParams, lang: Lang = requestLang()): stri
   if (!params) return text;
   return text.replace(/\{(\w+)\}/g, (m, k: string) => (params[k] != null ? String(params[k]) : m));
 }
+
+/**
+ * Bahasa dari header request mentah. Dipakai di tempat yang jalan DI LUAR
+ * konteks AsyncLocalStorage — mis. fileFilter multer, yang dipanggil dari
+ * event stream upload (konteks socket), bukan dari rantai middleware.
+ */
+export function langOf(req: unknown): Lang {
+  const headers = (req as { headers?: Record<string, unknown> } | null | undefined)?.headers;
+  return normalizeLang(headers?.['accept-language']);
+}
+
+/** true kalau `key` ada di kamus Indonesia (sumber kebenaran key). */
+export function isTKey(key: unknown): key is TKey {
+  return typeof key === 'string' && lookup(DICTS.id, key) !== undefined;
+}

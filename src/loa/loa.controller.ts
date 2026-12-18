@@ -4,6 +4,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { PermissionsGuard } from '../common/permissions.guard';
 import { RequirePermission } from '../common/permissions.decorator';
 import { LoaService } from './loa.service';
+import { t } from '../i18n/i18n';
 
 @Controller('api/loa')
 @UseGuards(JwtAuthGuard, PermissionsGuard)
@@ -18,7 +19,7 @@ export class LoaController {
   async downloadMine(@Req() req: any, @Res() res: Response) {
     const userId = (req.user as { userId: string }).userId;
     const paper = await this.loaService.findMyAcceptedPaper(userId);
-    if (!paper) throw new ForbiddenException('Paper kamu belum diterima atau belum ada.');
+    if (!paper) throw new ForbiddenException(t('errors.loa.notAccepted'));
     const pdf = await this.loaService.generatePdf(paper.paperId);
     res.setHeader('Content-Disposition', `attachment; filename="LoA-${paper.paperId}.pdf"`);
     res.send(pdf);

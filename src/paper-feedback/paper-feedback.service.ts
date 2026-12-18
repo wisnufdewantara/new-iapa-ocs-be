@@ -6,9 +6,10 @@ import { EmailTemplateService } from '../email-template/email-template.service';
 import { signFileToken } from '../common/file-access-token.util';
 import { StoredFileLocation, resolveStoredFile } from '../common/upload-path.util';
 import { signedDocumentUrl, signedFeedbackUrl } from '../papers/papers.service';
+import { t } from '../i18n/i18n';
+import { recipientLang } from '../i18n/recipient-lang';
 
 export type FeedbackSide = 'reviewer' | 'author';
-export const REVIEWER_TEAM_LABEL = 'Tim Reviewer';
 const MAX_BODY_LENGTH = 5000;
 
 function frontendBase(): string {
@@ -58,7 +59,7 @@ export class PaperFeedbackService {
         users: { select: { first_name: true, last_name: true } },
       },
     });
-    if (!paper) throw new NotFoundException('Paper tidak ditemukan');
+    if (!paper) throw new NotFoundException(t('errors.papers.notFound'));
 
     const legacyAt = paper.accepted_at ?? paper.upload_date ?? null;
     const legacy: ThreadMessage[] = [];
@@ -66,7 +67,7 @@ export class PaperFeedbackService {
       legacy.push({
         id: 'legacy-note',
         side: 'reviewer',
-        senderName: REVIEWER_TEAM_LABEL,
+        senderName: t('labels.reviewerTeam'),
         body: paper.review_feedback,
         fileUrl: null,
         fileName: null,
@@ -78,7 +79,7 @@ export class PaperFeedbackService {
       legacy.push({
         id: 'legacy-file',
         side: 'reviewer',
-        senderName: REVIEWER_TEAM_LABEL,
+        senderName: t('labels.reviewerTeam'),
         body: null,
         fileUrl: signedFeedbackUrl(paperId),
         fileName: 'Feedback reviewer',
@@ -101,7 +102,7 @@ export class PaperFeedbackService {
         const senderName =
           m.side === 'reviewer'
             ? viewer === 'author'
-              ? REVIEWER_TEAM_LABEL
+              ? t('labels.reviewerTeam')
               : `${realName ?? 'Akun terhapus'} (Tim Reviewer)`
             : (realName ?? authorName);
         return {
@@ -139,7 +140,7 @@ export class PaperFeedbackService {
         payments: { select: { payment_id: true }, take: 1 },
       },
     });
-    if (!paper) throw new NotFoundException('Paper tidak ditemukan');
+    if (!paper) throw new NotFoundException(t('errors.papers.notFound'));
     return {
       paperId: paper.paper_id,
       paperTitle: paper.paper_title,
@@ -176,7 +177,7 @@ export class PaperFeedbackService {
         conference_papers_conference_idToconference: { select: { conference_name: true } },
       },
     });
-    if (!paper || paper.submitter_id !== userId) throw new NotFoundException('Paper tidak ditemukan');
+    if (!paper || paper.submitter_id !== userId) throw new NotFoundException(t('errors.papers.notFound'));
     return {
       paperId: paper.paper_id,
       paperTitle: paper.paper_title,
@@ -194,9 +195,9 @@ export class PaperFeedbackService {
     file: { url: string; name: string } | null,
   ) {
     const text = body?.trim() || null;
-    if (!text && !file) throw new BadRequestException('Isi pesan atau lampirkan file');
+    if (!text && !file) throw new BadRequestException(t('errors.paperFeedback.emptyMessage'));
     if (text && text.length > MAX_BODY_LENGTH) {
-      throw new BadRequestException(`Pesan maksimal ${MAX_BODY_LENGTH} karakter`);
+      throw new BadRequestException(t('errors.paperFeedback.tooLong', { max: MAX_BODY_LENGTH }));
     }
 
     const paper = await this.prisma.papers.findUnique({
@@ -204,13 +205,13 @@ export class PaperFeedbackService {
       select: {
         paper_title: true,
         submitter_id: true,
-        users: { select: { first_name: true, email: true } },
+        users: { select: { first_name: true, email: true, locale: true, country: true } },
         conference_papers_conference_idToconference: { select: { conference_name: true } },
       },
     });
-    if (!paper) throw new NotFoundException('Paper tidak ditemukan');
+    if (!paper) throw new NotFoundException(t('errors.papers.notFound'));
     if (side === 'author' && paper.submitter_id !== senderUserId) {
-      throw new ForbiddenException('Paper ini bukan milik Anda');
+      throw new ForbiddenException(t('errors.papers.notYours'));
     }
 
     const created = await this.prisma.paper_feedback_messages.create({
@@ -240,7 +241,7 @@ export class PaperFeedbackService {
           // alias lama — biar override template versi sebelumnya tetap jalan
           feedbackLink: threadLink,
           dashboardLink: threadLink,
-        });
+        }, recipientLang(paper.users));
         await this.mailer.sendMail(paper.users.email, subject, bodyHtml, undefined, {
           type: 'paper_feedback',
           relatedId: paperId,
@@ -260,7 +261,7 @@ export class PaperFeedbackService {
       where: { id: messageId },
       select: { file_url: true },
     });
-    if (!msg?.file_url) throw new NotFoundException('File tidak ditemukan');
+    if (!msg?.file_url) throw new NotFoundException(t('errors.common.fileNotFound'));
     return resolveStoredFile(msg.file_url);
   }
 

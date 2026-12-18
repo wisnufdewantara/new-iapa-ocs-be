@@ -1,1 +1,297 @@
-{}
+{
+  "errors": {
+    "common": {
+      "invalidLink": "The link is invalid or has expired",
+      "invalidConferenceId": "Invalid conferenceId",
+      "fileNotFound": "File not found",
+      "invalidLocale": "Unknown language: {locale}"
+    },
+    "upload": {
+      "invalidPath": "Invalid file path",
+      "invalidUrl": "Invalid file URL",
+      "invalidImage": "The image file is invalid or corrupted",
+      "designImage": "The certificate design must be a PNG or JPEG image",
+      "signaturePng": "The signature must be a (transparent) PNG image",
+      "posterImage": "The poster must be an image",
+      "paperPdf": "The paper document must be a PDF file",
+      "feedbackType": "The feedback file must be a PDF, DOC, or DOCX file",
+      "invalidFeedback": "The feedback file is invalid or corrupted",
+      "proofType": "The proof of transfer must be a PDF, PNG, or JPEG file",
+      "invalidProof": "The proof of transfer file is invalid or corrupted"
+    },
+    "auth": {
+      "passwordMismatch": "Passwords do not match",
+      "currentPasswordWrong": "The current password is incorrect",
+      "resetLinkInvalid": "The password reset link is invalid or has expired. Please request a new link.",
+      "invalidCredentials": "Incorrect username/email or password",
+      "passwordChangeWhileImpersonating": "The password cannot be changed while an administrator is logged in as this user",
+      "adminGateWrong": "Incorrect admin gate password"
+    },
+    "users": {
+      "notFound": "User not found",
+      "usernameRequired": "Username cannot be empty",
+      "usernameTaken": "Username already exists",
+      "emailTaken": "Email already exists",
+      "roleNotFound": "Role \"{role}\" not found",
+      "deleteSelf": "You cannot delete your own account",
+      "impersonateNested": "Return to your administrator account before logging in as another user",
+      "impersonateSelf": "You cannot log in as yourself",
+      "impersonateParticipantOnly": "\"Log in as\" is only available for Participant accounts"
+    },
+    "roles": {
+      "notFound": "Role not found",
+      "nameTaken": "This role name is already in use",
+      "systemUndeletable": "System roles cannot be deleted",
+      "inUse": "Some users still have this role; change their role first",
+      "unknownPermission": "Unknown permission: {permission}"
+    },
+    "conference": {
+      "notFound": "Conference not found",
+      "notActive": "The selected conference is not active or could not be found"
+    },
+    "papers": {
+      "notFound": "Paper not found",
+      "notYours": "This paper does not belong to you",
+      "submitterNotFound": "Paper submitter not found",
+      "noDocument": "This paper does not have a document yet",
+      "noFeedback": "This paper does not have any feedback yet",
+      "documentRequired": "The paper document must be uploaded",
+      "authorNameAffiliationRequired": "Author name and affiliation are required",
+      "authorGenderInvalid": "Invalid author gender",
+      "authorEmailInvalid": "Invalid author email: {email}",
+      "authorPhoneInvalid": "Invalid author phone number: {phone}",
+      "titleInvalid": "Invalid paper title",
+      "authorsInvalid": "Invalid author data",
+      "authorsRequired": "At least one author is required",
+      "submissionNotOpen": "Paper submission for this conference is not open yet",
+      "submissionClosed": "Paper submission for this conference is closed"
+    },
+    "assignReviewer": {
+      "noSubmitter": "This paper has no submitter",
+      "alreadyAssigned": "This reviewer is already assigned to this paper"
+    },
+    "paperFeedback": {
+      "emptyMessage": "Write a message or attach a file",
+      "tooLong": "Messages are limited to {max} characters"
+    },
+    "loa": {
+      "notAccepted": "Your paper has not been accepted yet or does not exist."
+    },
+    "attendance": {
+      "presenterNotFound": "Presenter not found"
+    },
+    "participant": {
+      "notFound": "Participant not found",
+      "dataNotFound": "Participant data not found",
+      "registrationNotOpen": "Participant registration for this conference is not open yet",
+      "registrationClosed": "Participant registration for this conference is closed",
+      "alreadyPresenter": "You have already submitted a paper as a presenter at this conference, so there is no need to join as a regular participant",
+      "alreadyRegistered": "You are already registered as a participant at this conference",
+      "registeredElsewhere": "You are still registered as a participant at another ongoing conference. Please contact the administrator."
+    },
+    "certificates": {
+      "notFound": "Certificate not found",
+      "notYours": "This certificate does not belong to you",
+      "attendanceNotFound": "Attendance record not found",
+      "recipientIncomplete": "Certificate recipient data is incomplete",
+      "cannotSendYet": "Cannot be sent yet: {reason}",
+      "cannotDownloadYet": "The certificate cannot be downloaded yet",
+      "bestPaperNotSet": "Best Paper has not been set for this conference",
+      "bestPresenterNotSet": "Best Presenter has not been set for this conference"
+    },
+    "certificateTemplates": {
+      "notFound": "Certificate template not found",
+      "inUse": "The template is still used by conference(s): {names}",
+      "publishedBoolean": "published must be true or false"
+    },
+    "emailTemplates": {
+      "unknown": "Unknown email template \"{key}\""
+    },
+    "functionalTest": {
+      "disabled": "Functional testing is currently disabled."
+    },
+    "payment": {
+      "notFound": "Payment not found",
+      "notYours": "This payment does not belong to you",
+      "dataNotFound": "Payment data not found.",
+      "proofRequired": "The proof of transfer file must be uploaded",
+      "proofNotFound": "Proof of transfer not found",
+      "noProofForPayment": "No proof of transfer has been uploaded for this payment yet",
+      "noProofForParticipant": "No proof of transfer has been uploaded for this participant yet",
+      "paperNeedsAuthor": "A paper must have at least one author",
+      "writerNotInPaper": "Writer {writerId} is not part of this paper",
+      "alreadyVerified": "This payment has already been verified.",
+      "alreadyRejected": "This payment has already been rejected.",
+      "rejectReasonRequired": "A rejection reason is required",
+      "overrideVerified": "This payment has already been verified. Reject it first using the verification button before overriding the amount, then verify it again after the override.",
+      "amountNotCalculated": "The amount cannot be calculated yet",
+      "invoiceNotDownloadable": "The invoice cannot be downloaded: the payment has not been verified or the invoice has never been sent",
+      "invoiceNotAvailable": "The invoice is not available yet. Please wait for confirmation from the administrator.",
+      "receiptNotAvailable": "The receipt is only available after the payment has been verified.",
+      "receiptNotSendable": "The receipt can only be sent after the payment has been verified."
+    },
+    "mailer": {
+      "smtpNotConfigured": "SMTP has not been configured. Please set it up in /admin/settings."
+    },
+    "validation": {
+      "default": "{field} is invalid",
+      "isDefined": "{field} is required",
+      "isNotEmpty": "{field} is required",
+      "isString": "{field} must be text",
+      "isEmail": "{field} must be a valid email address",
+      "minLength": "{field} must be at least {min} characters long",
+      "maxLength": "{field} must be at most {max} characters long",
+      "length": "{field} must be between {min} and {max} characters long",
+      "isIn": "{field} must be one of: {values}",
+      "isEnum": "{field} must be one of: {values}",
+      "isUuid": "{field} must be a valid UUID",
+      "isDateString": "{field} must be a valid date",
+      "isInt": "{field} must be a whole number",
+      "isNumber": "{field} must be a number",
+      "isNumberString": "{field} must be a number",
+      "isBoolean": "{field} must be true or false",
+      "isArray": "{field} must be a list",
+      "isObject": "{field} must be an object",
+      "arrayMinSize": "{field} must contain at least {min} item(s)",
+      "arrayMaxSize": "{field} must contain at most {max} item(s)",
+      "arrayNotEmpty": "{field} must not be empty",
+      "equals": "{field} must be {value}",
+      "matches": "{field} has an invalid format",
+      "min": "{field} must be at least {min}",
+      "max": "{field} must be at most {max}",
+      "nestedValidation": "{field} must be a valid object",
+      "whitelistValidation": "{field} is not allowed",
+      "acceptTerms": "You must accept the Terms and Conditions"
+    },
+    "fields": {
+      "username": "Username",
+      "usernameOrEmail": "Username/email",
+      "email": "Email",
+      "password": "Password",
+      "repeatPassword": "Repeat password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "name": "Name",
+      "gender": "Gender",
+      "phone": "Phone number",
+      "phoneNumber": "Phone number",
+      "country": "Country",
+      "affiliation": "Affiliation",
+      "acceptTerms": "Acceptance of the Terms and Conditions",
+      "locale": "Language",
+      "role": "Role",
+      "token": "Token",
+      "paperTitle": "Paper title",
+      "abstractText": "Abstract",
+      "keywords": "Keywords",
+      "subTheme": "Sub-theme",
+      "subThemes": "Sub-themes",
+      "authors": "Authors",
+      "conferenceId": "Conference",
+      "conferenceName": "Conference name",
+      "conferenceDate": "Conference date",
+      "conferenceEndDate": "Conference end date",
+      "conferenceStatus": "Conference status",
+      "description": "Description",
+      "status": "Status",
+      "reason": "Reason",
+      "note": "Note",
+      "subject": "Subject",
+      "bodyHtml": "Email body",
+      "totalAmount": "Total amount",
+      "isMember": "Membership status",
+      "paperId": "Paper",
+      "paperIds": "Papers",
+      "reviewerId": "Reviewer",
+      "room": "Room",
+      "scheduleDate": "Schedule date",
+      "scheduleTime": "Schedule time",
+      "sessionName": "Session name",
+      "deadline": "Deadline",
+      "to": "Recipient email",
+      "value": "Value",
+      "action": "Action",
+      "type": "Type",
+      "content": "Content"
+    }
+  },
+  "certificates": {
+    "reasons": {
+      "awaitingPresence": "Awaiting attendance (not yet marked as present)",
+      "awaitingPayment": "Awaiting payment verification",
+      "notReleased": "The certificate has not been released by the committee yet"
+    }
+  },
+  "labels": {
+    "reviewerTeam": "Review Team",
+    "segments": {
+      "presenter": "Presenter",
+      "participant": "Participant"
+    },
+    "paymentStatus": {
+      "verified": "Verified",
+      "waitingVerification": "Awaiting verification",
+      "waitingPayment": "Awaiting payment",
+      "rejected": "Proof rejected",
+      "waitingCalculation": "Awaiting calculation",
+      "other": "Other status"
+    },
+    "actionItems": {
+      "proofsAwaiting": "Proofs of transfer awaiting verification",
+      "papersWaiting": "Papers awaiting a decision",
+      "authorReplies": "Unanswered author replies",
+      "papersUnassigned": "Papers without a reviewer",
+      "unpaid": "Unpaid bills"
+    }
+  },
+  "emails": {
+    "loa": {
+      "label": "Letter of Acceptance (LoA)",
+      "subject": "Letter of Acceptance — IAPA Conference",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Please find attached the Letter of Acceptance for your paper: <strong>{{paperTitle}}</strong>.</p>"
+    },
+    "certificate": {
+      "label": "Certificate (Presenter/Participant)",
+      "subject": "Your {{type}} Certificate Is Now Available — IAPA Conference",
+      "bodyHtml": "<p>Dear {{name}},</p><p>Your e-certificate as <strong>{{type}}</strong> is now available. Please log in and download it from your Dashboard:</p><p><a href=\"{{dashboardLink}}\">{{dashboardLink}}</a></p>"
+    },
+    "certificate_award": {
+      "label": "Award Certificate (Best Paper / Best Presenter)",
+      "subject": "{{awardLabel}} Certificate — IAPA Conference",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Congratulations! Please find attached your {{awardLabel}} e-certificate.</p>"
+    },
+    "invoice": {
+      "label": "Payment Invoice",
+      "subject": "Payment Invoice — IAPA Conference",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Please find attached the payment invoice {{description}}.</p>{{deadlineBlock}}"
+    },
+    "receipt": {
+      "label": "Payment Receipt",
+      "subject": "Payment Receipt — IAPA Conference",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Please find attached the receipt confirming that your payment {{description}} has been received and verified.</p>"
+    },
+    "paper_feedback": {
+      "label": "Paper Feedback from the Review Team",
+      "subject": "New Feedback on Your Paper — {{conferenceName}}",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>The Review Team has sent new feedback on your paper <strong>{{paperTitle}}</strong>.</p><p>Please log in to view and reply to the feedback at: <a href=\"{{threadLink}}\">{{threadLink}}</a></p>"
+    },
+    "password_reset": {
+      "label": "Password Reset",
+      "subject": "Password Reset — IAPA OCS",
+      "bodyHtml": "<p>Dear {{firstName}},</p><p>Click the link below to reset your password (valid for 1 hour):</p><p><a href=\"{{resetLink}}\">{{resetLink}}</a></p><p>If you did not request a password reset, please ignore this email — your password remains secure.</p>"
+    },
+    "vars": {
+      "invoiceForPaper": "for your paper",
+      "invoiceForParticipation": "for your participation",
+      "receiptForPaper": "for the paper \"{paperTitle}\"",
+      "receiptForParticipation": "for your participation as a conference participant",
+      "deadlineBlock": "<p><strong>Payment deadline: {deadline}</strong></p>"
+    },
+    "testSmtp": {
+      "subject": "SMTP Test — newocs",
+      "bodyHtml": "<p>This is a test email from the newocs System Settings page. If you have received it, your SMTP configuration is correct.</p>"
+    }
+  }
+}

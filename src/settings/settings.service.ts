@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailerService } from '../mailer/mailer.service';
 import { AuditLogService } from '../common/audit-log.service';
+import { recipientLang } from '../i18n/recipient-lang';
+import { t } from '../i18n/i18n';
 
 // Katalog key System Settings beneran (level infrastruktur aplikasi),
 // BUKAN lagi tempat nyantol setting per-conference (itu sekarang di
@@ -82,13 +84,18 @@ export class SettingsService {
   }
 
   async testSmtp(actorUserId: string, to?: string) {
-    const user = await this.prisma.users.findUnique({ where: { user_id: actorUserId }, select: { email: true } });
+    const user = await this.prisma.users.findUnique({
+      where: { user_id: actorUserId },
+      select: { email: true, locale: true, country: true },
+    });
     if (!user) throw new Error('User tidak ditemukan');
     const recipient = to || user.email;
+    // Penerima default = admin yang menekan tombol → bahasa akun admin.
+    const lang = recipientLang(user);
     await this.mailer.sendMail(
       recipient,
-      'Test SMTP — newocs',
-      '<p>Ini email percobaan dari halaman System Settings newocs. Kalau kamu menerima ini, konfigurasi SMTP sudah benar.</p>',
+      t('emails.testSmtp.subject', undefined, lang),
+      t('emails.testSmtp.bodyHtml', undefined, lang),
       undefined,
       { type: 'test' },
     );

@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import { existsSync, mkdirSync } from 'fs';
 import { join } from 'path';
 import { diskStorage } from 'multer';
+import { t, langOf } from '../i18n/i18n';
 
 // Sama seperti papers-upload.config.ts: disk lokal server, bukan Supabase
 // Storage. Bukti transfer biasanya screenshot (gambar), jadi terima
@@ -32,12 +33,12 @@ export const paymentProofUploadOptions = {
       cb(null, `${Date.now()}-${randomUUID()}${EXT_BY_MIMETYPE[file.mimetype] ?? ''}`);
     },
   }),
-  fileFilter: (_req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
+  fileFilter: (req: unknown, file: Express.Multer.File, cb: (err: Error | null, accept: boolean) => void) => {
     // Dibatasi ke 3 tipe konkret (bukan "image/*" terbuka) — image/svg+xml
     // termasuk "image/*" tapi XML-based dan bisa bawa <script>, jadi HARUS
     // ditolak eksplisit di sini, bukan keikutan lolos karena prefix match.
     if (!EXT_BY_MIMETYPE[file.mimetype]) {
-      cb(new BadRequestException('Bukti transfer harus berupa PDF, PNG, atau JPEG'), false);
+      cb(new BadRequestException(t('errors.upload.proofType', undefined, langOf(req))), false);
       return;
     }
     cb(null, true);

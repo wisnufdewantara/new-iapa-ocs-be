@@ -6,6 +6,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import { i18nMiddleware } from './i18n/i18n';
+import { i18nValidationExceptionFactory } from './i18n/validation-exception.factory';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -21,7 +22,11 @@ async function bootstrap() {
   app.enableCors();
   // Bahasa per request (Accept-Language) buat pesan error/validasi — lihat src/i18n/i18n.ts.
   app.use(i18nMiddleware);
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+  // Pesan validasi diterjemahkan per constraint (bentuk respons tetap
+  // message: string[]) — lihat src/i18n/validation-exception.factory.ts.
+  app.useGlobalPipes(
+    new ValidationPipe({ whitelist: true, transform: true, exceptionFactory: i18nValidationExceptionFactory }),
+  );
   // Dokumen paper & bukti transfer SENGAJA diblokir dari static route di
   // bawah — keduanya sekarang HARUS lewat endpoint terautentikasi/token
   // (PaperDocumentController, PaymentProofController), nggak boleh diakses

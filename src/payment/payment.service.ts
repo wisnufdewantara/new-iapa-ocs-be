@@ -10,6 +10,8 @@ import { generateInvoicePdf } from './invoice-pdf.util';
 import { generateReceiptPdf } from './receipt-pdf.util';
 import { StoredFileLocation, resolveStoredFile } from '../common/upload-path.util';
 import { signFileToken } from '../common/file-access-token.util';
+import { t } from '../i18n/i18n';
+import { recipientLang } from '../i18n/recipient-lang';
 
 // Link bukti sekarang capability URL (…?token=), jadi FE nggak bisa lagi
 // nebak "ini gambar" dari ekstensi URL-nya — dihitung di sini dari URL
@@ -134,7 +136,7 @@ export class PaymentService {
       orderBy: { upload_date: 'desc' },
       select: { proof_url: true },
     });
-    if (!proof) throw new NotFoundException('Belum ada bukti transfer untuk payment ini');
+    if (!proof) throw new NotFoundException(t('errors.payment.noProofForPayment'));
     return resolveStoredFile(proof.proof_url);
   }
 
@@ -147,7 +149,7 @@ export class PaymentService {
       where: { proof_id: proofId },
       select: { proof_url: true },
     });
-    if (!proof) throw new NotFoundException('Bukti transfer tidak ditemukan');
+    if (!proof) throw new NotFoundException(t('errors.payment.proofNotFound'));
     return resolveStoredFile(proof.proof_url);
   }
 
@@ -156,7 +158,7 @@ export class PaymentService {
       where: { attendance_id: attendanceId },
       select: { link_payment_upload: true },
     });
-    if (!participant?.link_payment_upload) throw new NotFoundException('Belum ada bukti transfer untuk peserta ini');
+    if (!participant?.link_payment_upload) throw new NotFoundException(t('errors.payment.noProofForParticipant'));
     return resolveStoredFile(participant.link_payment_upload);
   }
 
@@ -171,7 +173,7 @@ export class PaymentService {
         payment_proofs: { orderBy: { upload_date: 'desc' } },
       },
     });
-    if (!payment) throw new NotFoundException('Payment tidak ditemukan');
+    if (!payment) throw new NotFoundException(t('errors.payment.notFound'));
     const calculated = await this.ensureCalculated(payment);
     const paper = payment.papers;
     const submitterEmail = payment.users.email;
@@ -246,12 +248,12 @@ export class PaymentService {
     deleteWriterIds?: string[],
   ) {
     const payment = await this.prisma.payments.findUnique({ where: { payment_id: paymentId } });
-    if (!payment || !payment.paper_id) throw new NotFoundException('Payment tidak ditemukan');
+    if (!payment || !payment.paper_id) throw new NotFoundException(t('errors.payment.notFound'));
     const paperId = payment.paper_id;
 
     const remainingCount = writers.length + (newWriters?.length ?? 0);
     if (remainingCount === 0) {
-      throw new BadRequestException('Paper harus punya minimal 1 penulis');
+      throw new BadRequestException(t('errors.payment.paperNeedsAuthor'));
     }
 
     // Hapus dulu — jaga-jaga writer_id nyasar dari paper lain, cuma
@@ -280,7 +282,7 @@ export class PaymentService {
 
     for (const w of writers) {
       if (!validWriterIds.has(w.writerId)) {
-        throw new ForbiddenException(`Writer ${w.writerId} bukan bagian dari paper ini`);
+        throw new ForbiddenException(t('errors.payment.writerNotInPaper', { writerId: w.writerId }));
       }
       const data: {
         role: string;
@@ -438,10 +440,10 @@ export class PaymentService {
     if (paymentId) {
       const payment = await this.prisma.payments.findUnique({ where: { payment_id: paymentId }, include: { papers: true } });
       if (!payment || payment.papers?.submitter_id !== userId) {
-        throw new ForbiddenException('Payment ini bukan milik Anda');
+        throw new ForbiddenException(t('errors.payment.notYours'));
       }
       if (payment.payment_status === 'verified') {
-        throw new BadRequestException('Pembayaran ini sudah diverifikasi');
+        throw new BadRequestException(t('errors.payment.alreadyVerified'));
       }
       await this.prisma.payment_proofs.create({
         data: { payment_id: paymentId, proof_url: proofUrl, sender_name: senderName, transfer_date: transferDate },
@@ -454,11 +456,11 @@ export class PaymentService {
     }
 
     const participant = await this.prisma.participant.findUnique({ where: { attendance_id: userId } });
-    if (!participant) throw new NotFoundException('Data peserta tidak ditemukan');
+    if (!participant) throw new NotFoundException(t('errors.participant.dataNotFound'));
     // Upload ulang dari peserta nggak boleh nurunin status yang udah
     // verified balik ke "waiting for verification".
     if (participant.payment_status === 'verified') {
-      throw new BadRequestException('Pembayaran ini sudah diverifikasi');
+      throw new BadRequestException(t('errors.payment.alreadyVerified'));
     }
     await this.prisma.participant.update({
       where: { attendance_id: userId },
@@ -485,7 +487,7 @@ export class PaymentService {
     actorUserId?: string,
   ) {
     const payment = await this.prisma.payments.findUnique({ where: { payment_id: paymentId } });
-    if (!payment) throw new NotFoundException('Payment tidak ditemukan');
+    if (!payment) throw new NotFoundException(t('errors.payment.notFound'));
     await this.prisma.payment_proofs.create({
       data: { payment_id: paymentId, proof_url: proofUrl, sender_name: senderName, transfer_date: transferDate },
     });
@@ -507,7 +509,7 @@ export class PaymentService {
     actorUserId?: string,
   ) {
     const participant = await this.prisma.participant.findUnique({ where: { attendance_id: attendanceId } });
-    if (!participant) throw new NotFoundException('Peserta tidak ditemukan');
+    if (!participant) throw new NotFoundException(t('errors.participant.notFound'));
     await this.prisma.participant.update({
       where: { attendance_id: attendanceId },
       data: {
@@ -565,7 +567,7 @@ export class PaymentService {
   }
 
   async verifyTeam(paymentId: string, action: 'accept' | 'reject', reason: string | undefined, actorUserId?: string) {
-    if (action === 'reject' && !reason) throw new BadRequestException('Alasan reject wajib diisi');
+    if (action === 'reject' && !reason) throw new BadRequestException(t('errors.payment.rejectReasonRequired'));
     const status = action === 'accept' ? 'verified' : 'rejected';
     const description = action === 'accept' ? null : reason;
     // Race-condition fix: updateMany dengan where payment_status != target
@@ -581,7 +583,7 @@ export class PaymentService {
     });
     if (count === 0) {
       throw new BadRequestException(
-        action === 'accept' ? 'Pembayaran ini sudah diverifikasi.' : 'Pembayaran ini sudah ditolak.',
+        action === 'accept' ? t('errors.payment.alreadyVerified') : t('errors.payment.alreadyRejected'),
       );
     }
     const updated = await this.prisma.payments.findUniqueOrThrow({ where: { payment_id: paymentId } });
@@ -599,7 +601,7 @@ export class PaymentService {
   }
 
   async verifyParticipant(attendanceId: string, action: 'accept' | 'reject', reason: string | undefined, actorUserId?: string) {
-    if (action === 'reject' && !reason) throw new BadRequestException('Alasan reject wajib diisi');
+    if (action === 'reject' && !reason) throw new BadRequestException(t('errors.payment.rejectReasonRequired'));
     const status = action === 'accept' ? 'verified' : 'rejected';
     // Race-condition fix — sama kayak verifyTeam() di atas.
     const { count } = await this.prisma.participant.updateMany({
@@ -608,7 +610,7 @@ export class PaymentService {
     });
     if (count === 0) {
       throw new BadRequestException(
-        action === 'accept' ? 'Pembayaran ini sudah diverifikasi.' : 'Pembayaran ini sudah ditolak.',
+        action === 'accept' ? t('errors.payment.alreadyVerified') : t('errors.payment.alreadyRejected'),
       );
     }
     const updated = await this.prisma.participant.findUniqueOrThrow({ where: { attendance_id: attendanceId } });
@@ -639,7 +641,7 @@ export class PaymentService {
       where: { attendance_id: attendanceId },
       include: { users: true, conference: true },
     });
-    if (!participant) throw new NotFoundException('Peserta tidak ditemukan');
+    if (!participant) throw new NotFoundException(t('errors.participant.notFound'));
 
     return {
       attendanceId: participant.attendance_id,
@@ -666,7 +668,7 @@ export class PaymentService {
   // riskan konflik kalau gampang diubah-ubah.
   async overrideParticipant(attendanceId: string, isMember: boolean, totalAmount: number, actorUserId?: string) {
     const existing = await this.prisma.participant.findUnique({ where: { attendance_id: attendanceId } });
-    if (!existing) throw new NotFoundException('Peserta tidak ditemukan');
+    if (!existing) throw new NotFoundException(t('errors.participant.notFound'));
 
     // Financial-integrity fix: nominal yang sudah "verified" (sudah
     // dikirim kwitansi resmi ke peserta) jangan bisa diubah diam-diam —
@@ -678,7 +680,7 @@ export class PaymentService {
     // audit log sebagai 2 aksi terpisah, bukan 1 override senyap.
     if (existing.payment_status === 'verified') {
       throw new BadRequestException(
-        'Pembayaran ini sudah verified. Reject dulu lewat tombol verifikasi sebelum override nominal, baru verify ulang setelah override.',
+        t('errors.payment.overrideVerified'),
       );
     }
 
@@ -715,9 +717,9 @@ export class PaymentService {
       where: { payment_id: paymentId },
       include: { papers: true, users: true },
     });
-    if (!payment) throw new NotFoundException('Payment tidak ditemukan');
+    if (!payment) throw new NotFoundException(t('errors.payment.notFound'));
     const calculated = await this.ensureCalculated(payment);
-    if (calculated.total_amount == null) throw new BadRequestException('Nominal belum bisa dihitung');
+    if (calculated.total_amount == null) throw new BadRequestException(t('errors.payment.amountNotCalculated'));
 
     const amount = Number(calculated.total_amount);
     const code = await this.uniqueCodeFor('presenter');
@@ -727,11 +729,12 @@ export class PaymentService {
     // termasuk kode unik) — niru persis legacy, bendahara mencocokkan
     // invoice ke mutasi rekening manual.
     const pdf = await generateInvoicePdf({ amount: transferAmount });
+    const lang = recipientLang(payment.users);
     const { subject, bodyHtml } = await this.emailTemplate.render('invoice', {
       firstName: payment.users.first_name,
-      description: 'untuk paper Anda',
-      deadlineBlock: bank.deadlineText ? `<p><strong>Tenggat pembayaran: ${bank.deadlineText}</strong></p>` : '',
-    });
+      description: t('emails.vars.invoiceForPaper', undefined, lang),
+      deadlineBlock: bank.deadlineText ? t('emails.vars.deadlineBlock', { deadline: bank.deadlineText }, lang) : '',
+    }, lang);
     await this.mailer.sendMail(
       payment.users.email,
       subject,
@@ -748,19 +751,20 @@ export class PaymentService {
       where: { attendance_id: attendanceId },
       include: { users: true },
     });
-    if (!participant) throw new NotFoundException('Peserta tidak ditemukan');
-    if (participant.total_amount == null) throw new BadRequestException('Nominal belum bisa dihitung');
+    if (!participant) throw new NotFoundException(t('errors.participant.notFound'));
+    if (participant.total_amount == null) throw new BadRequestException(t('errors.payment.amountNotCalculated'));
 
     const amount = Number(participant.total_amount);
     const code = await this.uniqueCodeFor('participant');
     const transferAmount = applyUniqueCode(amount, code);
     const bank = await this.bankInfo();
     const pdf = await generateInvoicePdf({ amount: transferAmount });
+    const lang = recipientLang(participant.users);
     const { subject, bodyHtml } = await this.emailTemplate.render('invoice', {
       firstName: participant.users.first_name,
-      description: 'partisipasi Anda',
-      deadlineBlock: bank.deadlineText ? `<p><strong>Tenggat pembayaran: ${bank.deadlineText}</strong></p>` : '',
-    });
+      description: t('emails.vars.invoiceForParticipation', undefined, lang),
+      deadlineBlock: bank.deadlineText ? t('emails.vars.deadlineBlock', { deadline: bank.deadlineText }, lang) : '',
+    }, lang);
     await this.mailer.sendMail(
       participant.users.email,
       subject,
@@ -793,10 +797,10 @@ export class PaymentService {
   // presenter (penting buat rekonsiliasi mutasi rekening).
   async downloadInvoice(paymentId: string, res: any) {
     const payment = await this.prisma.payments.findUnique({ where: { payment_id: paymentId } });
-    if (!payment) throw new NotFoundException('Payment tidak ditemukan');
+    if (!payment) throw new NotFoundException(t('errors.payment.notFound'));
 
     if (payment.payment_status !== 'verified' && !payment.sent_invoice) {
-      throw new BadRequestException('Invoice tidak bisa didownload: pembayaran belum diverifikasi atau invoice belum pernah dikirim');
+      throw new BadRequestException(t('errors.payment.invoiceNotDownloadable'));
     }
 
     const amount = payment.total_amount != null ? Number(payment.total_amount) : 0;
@@ -824,7 +828,7 @@ export class PaymentService {
     if (paper && paper.payments.length > 0) {
       const payment = paper.payments[0];
       if (!payment.sent_invoice && payment.payment_status !== 'verified') {
-        throw new BadRequestException('Invoice belum tersedia. Tunggu konfirmasi dari admin.');
+        throw new BadRequestException(t('errors.payment.invoiceNotAvailable'));
       }
       const amount = payment.total_amount != null ? Number(payment.total_amount) : 0;
       const code = await this.uniqueCodeFor('presenter');
@@ -840,9 +844,9 @@ export class PaymentService {
 
     // Fallback ke participant biasa
     const participant = await this.prisma.participant.findUnique({ where: { attendance_id: userId } });
-    if (!participant) throw new NotFoundException('Data pembayaran tidak ditemukan.');
+    if (!participant) throw new NotFoundException(t('errors.payment.dataNotFound'));
     if (!participant.sent_invoice && participant.payment_status !== 'verified') {
-      throw new BadRequestException('Invoice belum tersedia. Tunggu konfirmasi dari admin.');
+      throw new BadRequestException(t('errors.payment.invoiceNotAvailable'));
     }
     const amount = participant.total_amount != null ? Number(participant.total_amount) : 0;
     const code = await this.uniqueCodeFor('participant');
@@ -869,7 +873,7 @@ export class PaymentService {
     if (paper && paper.payments.length > 0) {
       const payment = paper.payments[0];
       if (payment.payment_status !== 'verified') {
-        throw new BadRequestException('Kuitansi hanya tersedia setelah pembayaran diverifikasi.');
+        throw new BadRequestException(t('errors.payment.receiptNotAvailable'));
       }
       const amount = payment.total_amount != null ? Number(payment.total_amount) : 0;
       const pdfBuffer = await generateReceiptPdf({
@@ -887,9 +891,9 @@ export class PaymentService {
     }
 
     const participant = await this.prisma.participant.findUnique({ where: { attendance_id: userId } });
-    if (!participant) throw new NotFoundException('Data pembayaran tidak ditemukan.');
+    if (!participant) throw new NotFoundException(t('errors.payment.dataNotFound'));
     if (participant.payment_status !== 'verified') {
-      throw new BadRequestException('Kuitansi hanya tersedia setelah pembayaran diverifikasi.');
+      throw new BadRequestException(t('errors.payment.receiptNotAvailable'));
     }
     const amount = participant.total_amount != null ? Number(participant.total_amount) : 0;
     const pdfBuffer = await generateReceiptPdf({
@@ -912,9 +916,9 @@ export class PaymentService {
       where: { payment_id: paymentId },
       include: { papers: true, users: true },
     });
-    if (!payment) throw new NotFoundException('Payment tidak ditemukan');
+    if (!payment) throw new NotFoundException(t('errors.payment.notFound'));
     if (payment.payment_status !== 'verified') {
-      throw new BadRequestException('Kuitansi hanya bisa dikirim setelah pembayaran diverifikasi.');
+      throw new BadRequestException(t('errors.payment.receiptNotSendable'));
     }
     const amount = payment.total_amount != null ? Number(payment.total_amount) : 0;
     const userName = `${payment.users.first_name} ${payment.users.last_name}`;
@@ -924,10 +928,11 @@ export class PaymentService {
       description: `Presenter fee — ${payment.papers?.paper_title ?? ''}`,
       receiptNumber: `RCP-${payment.payment_id.substring(0, 8).toUpperCase()}`,
     });
+    const lang = recipientLang(payment.users);
     const { subject, bodyHtml } = await this.emailTemplate.render('receipt', {
       firstName: payment.users.first_name,
-      description: `untuk paper "${payment.papers?.paper_title ?? ''}"`,
-    });
+      description: t('emails.vars.receiptForPaper', { paperTitle: payment.papers?.paper_title ?? '' }, lang),
+    }, lang);
     await this.mailer.sendMail(
       payment.users.email,
       subject,
@@ -944,9 +949,9 @@ export class PaymentService {
       where: { attendance_id: attendanceId },
       include: { users: true },
     });
-    if (!participant) throw new NotFoundException('Peserta tidak ditemukan');
+    if (!participant) throw new NotFoundException(t('errors.participant.notFound'));
     if (participant.payment_status !== 'verified') {
-      throw new BadRequestException('Kuitansi hanya bisa dikirim setelah pembayaran diverifikasi.');
+      throw new BadRequestException(t('errors.payment.receiptNotSendable'));
     }
     const amount = participant.total_amount != null ? Number(participant.total_amount) : 0;
     const userName = `${participant.users.first_name} ${participant.users.last_name}`;
@@ -956,10 +961,11 @@ export class PaymentService {
       description: 'Conference participation fee',
       receiptNumber: `RCP-${attendanceId.substring(0, 8).toUpperCase()}`,
     });
+    const lang = recipientLang(participant.users);
     const { subject, bodyHtml } = await this.emailTemplate.render('receipt', {
       firstName: participant.users.first_name,
-      description: 'partisipasi Anda sebagai peserta conference',
-    });
+      description: t('emails.vars.receiptForParticipation', undefined, lang),
+    }, lang);
     await this.mailer.sendMail(
       participant.users.email,
       subject,
