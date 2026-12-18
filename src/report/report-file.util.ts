@@ -1,5 +1,5 @@
 import ExcelJS from 'exceljs';
-import { ReportColumn } from './report-columns.constant';
+import { ReportColumn, columnLabel } from './report-columns.constant';
 
 /**
  * Netralkan CSV/formula injection (CWE-1236) — CUMA relevan buat CSV.
@@ -33,7 +33,7 @@ function csvCell(val: unknown): string {
 
 export function buildCsv(rows: Record<string, unknown>[], columns: ReportColumn[]): string {
   const csvRow = (cells: unknown[]) => cells.map(csvCell).join(',');
-  const headerRow = csvRow(columns.map((c) => c.label));
+  const headerRow = csvRow(columns.map((c) => columnLabel(c)));
   const dataRows = rows.map((r) => csvRow(columns.map((c) => r[c.key])));
   return [headerRow, ...dataRows].join('\n');
 }
@@ -48,7 +48,7 @@ export async function buildXlsx(
   // ([]:*?/\) — potong + bersihin biar nggak gagal generate.
   const safeSheetName = sheetName.replace(/[[\]:*?/\\]/g, '_').slice(0, 31) || 'Sheet1';
   const sheet = workbook.addWorksheet(safeSheetName);
-  sheet.columns = columns.map((c) => ({ header: c.label, key: c.key, width: 22 }));
+  sheet.columns = columns.map((c) => ({ header: columnLabel(c), key: c.key, width: 22 }));
   for (const r of rows) {
     const row: Record<string, string> = {};
     for (const c of columns) row[c.key] = r[c.key] == null ? '' : String(r[c.key]);

@@ -17,6 +17,7 @@ import {
   PAYMENTS_COLUMNS,
   ReportColumn,
   resolveColumns,
+  localizeColumns,
 } from './report-columns.constant';
 import { PaperFeedbackService } from '../paper-feedback/paper-feedback.service';
 import { buildCsv, buildXlsx } from './report-file.util';
@@ -48,10 +49,10 @@ export class ReportController {
   @RequirePermission('report', 'download')
   getColumns() {
     return {
-      papers: PAPERS_COLUMNS,
-      payments: PAYMENTS_COLUMNS,
-      participants: PARTICIPANTS_COLUMNS,
-      feedback: FEEDBACK_COLUMNS,
+      papers: localizeColumns(PAPERS_COLUMNS),
+      payments: localizeColumns(PAYMENTS_COLUMNS),
+      participants: localizeColumns(PARTICIPANTS_COLUMNS),
+      feedback: localizeColumns(FEEDBACK_COLUMNS),
     };
   }
 

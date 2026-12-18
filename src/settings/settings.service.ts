@@ -3,7 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { MailerService } from '../mailer/mailer.service';
 import { AuditLogService } from '../common/audit-log.service';
 import { recipientLang } from '../i18n/recipient-lang';
-import { t } from '../i18n/i18n';
+import { t, type TKey } from '../i18n/i18n';
 
 // Katalog key System Settings beneran (level infrastruktur aplikasi),
 // BUKAN lagi tempat nyantol setting per-conference (itu sekarang di
@@ -21,6 +21,26 @@ export const SYSTEM_SETTING_KEYS = [
   { key: 'payment.bank_account_number', label: 'Nomor Rekening' },
   { key: 'payment.deadline_text', label: 'Tenggat Pembayaran (teks bebas, mis. "7 hari setelah invoice diterima")' },
 ] as const;
+
+// Label tampil = terjemahan labels.settings.<slug> sesuai bahasa request;
+// label Indonesia di SYSTEM_SETTING_KEYS tetap jadi fallback & label DB.
+const SETTING_LABEL_SLUG: Record<string, string> = {
+  'smtp.host': 'smtpHost',
+  'smtp.port': 'smtpPort',
+  'smtp.user': 'smtpUser',
+  'smtp.password': 'smtpPassword',
+  'smtp.from_name': 'smtpFromName',
+  'payment.method.manual_transfer_enabled': 'manualTransferEnabled',
+  'payment.bank_name': 'bankName',
+  'payment.bank_holder': 'bankHolder',
+  'payment.bank_account_number': 'bankAccountNumber',
+  'payment.deadline_text': 'deadlineText',
+};
+
+function settingLabel(key: string, fallback: string): string {
+  const slug = SETTING_LABEL_SLUG[key];
+  return slug ? t(`labels.settings.${slug}` as TKey) : fallback;
+}
 
 @Injectable()
 export class SettingsService {
@@ -45,7 +65,7 @@ export class SettingsService {
       // masih bisa lihat "udah ke-set atau belum" tanpa expose isinya;
       // dianggap "diubah" cuma kalau draft-nya beda dari sentinel ini.
       const settingValue = key === 'smtp.password' ? (raw ? '••••••••' : '') : raw;
-      return { settingKey: key, label, settingValue };
+      return { settingKey: key, label: settingLabel(key, label), settingValue };
     });
   }
 

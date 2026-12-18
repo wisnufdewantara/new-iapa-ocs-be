@@ -1,3 +1,5 @@
+import { t, type TKey } from '../i18n/i18n';
+
 export interface ReportColumn {
   key: string;
   label: string;
@@ -84,4 +86,14 @@ export function resolveColumns(all: ReportColumn[], columnsParam?: string): Repo
   );
   const filtered = all.filter((c) => requested.has(c.key));
   return filtered.length > 0 ? filtered : all;
+}
+
+// Label di atas = teks Indonesia (sumber); yang dikirim ke client / jadi
+// header file = terjemahan sesuai bahasa request (labels.reportColumns.<key>).
+export function columnLabel(col: ReportColumn): string {
+  return t(`labels.reportColumns.${col.key}` as TKey);
+}
+
+export function localizeColumns(cols: ReportColumn[]): ReportColumn[] {
+  return cols.map((c) => ({ ...c, label: columnLabel(c) }));
 }
