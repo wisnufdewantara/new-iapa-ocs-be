@@ -189,7 +189,11 @@ export class PapersService {
       where: { conference_id_setting_key: { conference_id: dto.conferenceId, setting_key: 'papers_submission_open' } },
     });
     if (submissionSetting?.setting_value === 'false') {
-      throw new BadRequestException('Submission paper untuk conference ini sudah ditutup');
+      throw new BadRequestException(
+        activeConference.status === 'coming_soon'
+          ? 'Submission paper untuk conference ini belum dibuka'
+          : 'Submission paper untuk conference ini sudah ditutup',
+      );
     }
 
     // Kalau email penulis cocok user terdaftar, kolom user_id (FK) diisi

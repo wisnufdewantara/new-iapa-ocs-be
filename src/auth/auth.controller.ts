@@ -10,6 +10,7 @@ import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
+import { UpdateLocaleDto } from './dto/update-locale.dto';
 
 @Controller('api/auth')
 export class AuthController {
@@ -48,6 +49,15 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   updateMe(@Body() dto: UpdateProfileDto, @Req() req: any) {
     return this.authService.updateProfile(req.user.userId, dto);
+  }
+
+  // Bahasa pilihan (dari pemilih bahasa di FE) — dipakai buat email dari
+  // sistem. Diabaikan saat "login sebagai": akun peserta nggak diubah.
+  @Patch('me/locale')
+  @UseGuards(JwtAuthGuard)
+  updateLocale(@Body() dto: UpdateLocaleDto, @Req() req: any) {
+    if (req.user.impersonatorId) return { locale: dto.locale, saved: false };
+    return this.authService.updateLocale(req.user.userId, dto.locale);
   }
 
   @Patch('me/password')

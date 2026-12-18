@@ -8,6 +8,7 @@ import { EmailTemplateService } from '../email-template/email-template.service';
 import { RegisterDto } from './dto/register.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
+import { requestLang, type Lang } from '../i18n/i18n';
 
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 jam
 
@@ -42,6 +43,7 @@ export class AuthService {
         affiliation: true,
         phone: true,
         country: true,
+        locale: true,
       },
     });
     return user
@@ -53,8 +55,14 @@ export class AuthService {
           affiliation: user.affiliation,
           phone: user.phone,
           country: user.country,
+          locale: user.locale,
         }
       : null;
+  }
+
+  async updateLocale(userId: string, locale: Lang) {
+    await this.prisma.users.update({ where: { user_id: userId }, data: { locale } });
+    return { locale, saved: true };
   }
 
   // Urutan validasi & aturan ini niru persis UserServiceImpl.createUser di
@@ -97,6 +105,8 @@ export class AuthService {
         country: dto.country,
         role: 'Peserta',
         terms_accepted_at: new Date(),
+        // Bahasa tampilan saat mendaftar (header Accept-Language dari FE).
+        locale: requestLang(),
       },
     });
 

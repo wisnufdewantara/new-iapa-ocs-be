@@ -44,6 +44,21 @@ export class ParticipantService {
       throw new BadRequestException('Conference yang dipilih tidak aktif atau tidak ditemukan');
     }
 
+    // Toggle per-conference buat buka/tutup pendaftaran peserta — pola sama
+    // persis dengan papers_submission_open (default terbuka kalau belum
+    // pernah diatur). Dipakai mis. selama Coming Soon saat tarif belum
+    // final, biar nggak ada yang telanjur terdaftar dengan tarif lama.
+    const registrationSetting = await this.prisma.conference_settings.findUnique({
+      where: { conference_id_setting_key: { conference_id: conferenceId, setting_key: 'participant_registration_open' } },
+    });
+    if (registrationSetting?.setting_value === 'false') {
+      throw new BadRequestException(
+        activeConference.status === 'coming_soon'
+          ? 'Pendaftaran peserta untuk conference ini belum dibuka'
+          : 'Pendaftaran peserta untuk conference ini sudah ditutup',
+      );
+    }
+
     const existingPaper = await this.prisma.papers.findFirst({
       where: { submitter_id: userId, conference_id: conferenceId },
     });
