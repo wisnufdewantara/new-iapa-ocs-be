@@ -1,1 +1,346 @@
-{}
+{
+  "errors": {
+    "common": {
+      "invalidLink": "リンクが無効か、有効期限が切れています",
+      "invalidConferenceId": "conferenceId が無効です",
+      "fileNotFound": "ファイルが見つかりません",
+      "invalidLocale": "不明な言語です：{locale}"
+    },
+    "upload": {
+      "invalidPath": "ファイルパスが無効です",
+      "invalidUrl": "ファイルの URL が無効です",
+      "invalidImage": "画像ファイルが無効か、破損しています",
+      "designImage": "証明書のデザインは PNG または JPEG 画像である必要があります",
+      "signaturePng": "署名は（透過）PNG 画像である必要があります",
+      "posterImage": "ポスターは画像である必要があります",
+      "paperPdf": "論文ファイルは PDF である必要があります",
+      "feedbackType": "フィードバックのファイルは PDF、DOC、または DOCX である必要があります",
+      "invalidFeedback": "フィードバックのファイルが無効か、破損しています",
+      "proofType": "振込証明は PDF、PNG、または JPEG ファイルである必要があります",
+      "invalidProof": "振込証明のファイルが無効か、破損しています"
+    },
+    "auth": {
+      "passwordMismatch": "パスワードが一致しません",
+      "currentPasswordWrong": "現在のパスワードが正しくありません",
+      "resetLinkInvalid": "パスワード再設定リンクが無効か、有効期限が切れています。新しいリンクをリクエストしてください。",
+      "invalidCredentials": "ユーザー名/メールアドレスまたはパスワードが正しくありません",
+      "passwordChangeWhileImpersonating": "管理者がこのユーザーとしてログインしている間は、パスワードを変更できません",
+      "adminGateWrong": "管理者ゲートのパスワードが正しくありません"
+    },
+    "users": {
+      "notFound": "ユーザーが見つかりません",
+      "usernameRequired": "ユーザー名を入力してください",
+      "usernameTaken": "このユーザー名はすでに存在します",
+      "emailTaken": "このメールアドレスはすでに存在します",
+      "roleNotFound": "ロール「{role}」が見つかりません",
+      "deleteSelf": "ご自身のアカウントは削除できません",
+      "impersonateNested": "別のユーザーとしてログインする前に、管理者アカウントに戻ってください",
+      "impersonateSelf": "ご自身としてログインすることはできません",
+      "impersonateParticipantOnly": "「代理ログイン」は参加者アカウントでのみ利用できます"
+    },
+    "roles": {
+      "notFound": "ロールが見つかりません",
+      "nameTaken": "このロール名はすでに使用されています",
+      "systemUndeletable": "システムロールは削除できません",
+      "inUse": "このロールを持つユーザーがまだいます。先にそのユーザーのロールを変更してください",
+      "unknownPermission": "不明な権限です：{permission}"
+    },
+    "conference": {
+      "notFound": "学会が見つかりません",
+      "notActive": "選択した学会は有効でないか、見つかりません"
+    },
+    "papers": {
+      "notFound": "論文が見つかりません",
+      "notYours": "この論文はあなたのものではありません",
+      "submitterNotFound": "論文の投稿者が見つかりません",
+      "noDocument": "この論文にはまだファイルがありません",
+      "noFeedback": "この論文にはまだフィードバックがありません",
+      "documentRequired": "論文ファイルをアップロードしてください",
+      "authorNameAffiliationRequired": "著者の氏名と所属は必須です",
+      "authorGenderInvalid": "著者の性別が無効です",
+      "authorEmailInvalid": "著者のメールアドレスが無効です：{email}",
+      "authorPhoneInvalid": "著者の電話番号が無効です：{phone}",
+      "titleInvalid": "論文タイトルが無効です",
+      "authorsInvalid": "著者データが無効です",
+      "authorsRequired": "著者が1人以上必要です",
+      "submissionNotOpen": "この学会の論文投稿はまだ受け付けていません",
+      "submissionClosed": "この学会の論文投稿は締め切られました"
+    },
+    "assignReviewer": {
+      "noSubmitter": "この論文には投稿者がいません",
+      "alreadyAssigned": "この査読者はすでにこの論文に割り当てられています"
+    },
+    "paperFeedback": {
+      "emptyMessage": "メッセージを入力するか、ファイルを添付してください",
+      "tooLong": "メッセージは {max} 文字以内にしてください"
+    },
+    "loa": {
+      "notAccepted": "論文がまだ採択されていないか、存在しません。"
+    },
+    "attendance": {
+      "presenterNotFound": "発表者が見つかりません"
+    },
+    "participant": {
+      "notFound": "参加者が見つかりません",
+      "dataNotFound": "参加者データが見つかりません",
+      "registrationNotOpen": "この学会の参加者登録はまだ受け付けていません",
+      "registrationClosed": "この学会の参加者登録は締め切られました",
+      "alreadyPresenter": "この学会にはすでに発表者として論文を投稿済みのため、一般参加者として登録する必要はありません",
+      "alreadyRegistered": "この学会の参加者としてすでに登録済みです",
+      "registeredElsewhere": "開催中の別の学会に参加者として登録されたままです。管理者にお問い合わせください。"
+    },
+    "certificates": {
+      "notFound": "証明書が見つかりません",
+      "notYours": "この証明書はあなたのものではありません",
+      "attendanceNotFound": "出席記録が見つかりません",
+      "recipientIncomplete": "証明書の受領者データが不完全です",
+      "cannotSendYet": "まだ送信できません：{reason}",
+      "cannotDownloadYet": "証明書はまだダウンロードできません",
+      "bestPaperNotSet": "この学会の最優秀論文賞はまだ設定されていません",
+      "bestPresenterNotSet": "この学会の最優秀発表者賞はまだ設定されていません"
+    },
+    "certificateTemplates": {
+      "notFound": "証明書テンプレートが見つかりません",
+      "inUse": "このテンプレートはまだ次の学会で使用されています：{names}",
+      "publishedBoolean": "published は true または false である必要があります"
+    },
+    "emailTemplates": {
+      "unknown": "不明なメールテンプレートです「{key}」"
+    },
+    "functionalTest": {
+      "disabled": "機能テストは現在無効になっています。"
+    },
+    "payment": {
+      "notFound": "支払いが見つかりません",
+      "notYours": "この支払いはあなたのものではありません",
+      "dataNotFound": "支払いデータが見つかりません。",
+      "proofRequired": "振込証明のファイルをアップロードしてください",
+      "proofNotFound": "振込証明が見つかりません",
+      "noProofForPayment": "この支払いにはまだ振込証明がアップロードされていません",
+      "noProofForParticipant": "この参加者はまだ振込証明をアップロードしていません",
+      "paperNeedsAuthor": "論文には著者が1人以上必要です",
+      "writerNotInPaper": "著者 {writerId} はこの論文に含まれていません",
+      "alreadyVerified": "この支払いはすでに確認済みです。",
+      "alreadyRejected": "この支払いはすでに却下されています。",
+      "rejectReasonRequired": "却下の理由は必須です",
+      "overrideVerified": "この支払いはすでに確認済みです。金額を上書きする前に確認ボタンで一度却下し、上書き後に再度確認してください。",
+      "amountNotCalculated": "金額はまだ算出できません",
+      "invoiceNotDownloadable": "請求書をダウンロードできません：支払いが確認されていないか、請求書が一度も送信されていません",
+      "invoiceNotAvailable": "請求書はまだ利用できません。管理者からの確認をお待ちください。",
+      "receiptNotAvailable": "領収書は支払いの確認後にのみ利用できます。",
+      "receiptNotSendable": "領収書は支払いの確認後にのみ送信できます。"
+    },
+    "mailer": {
+      "smtpNotConfigured": "SMTP が設定されていません。/admin/settings で設定してください。"
+    },
+    "validation": {
+      "default": "{field} が無効です",
+      "isDefined": "{field} は必須です",
+      "isNotEmpty": "{field} は必須です",
+      "isString": "{field} はテキストである必要があります",
+      "isEmail": "{field} は有効なメールアドレスである必要があります",
+      "minLength": "{field} は {min} 文字以上である必要があります",
+      "maxLength": "{field} は {max} 文字以内である必要があります",
+      "length": "{field} は {min}～{max} 文字である必要があります",
+      "isIn": "{field} は次のいずれかである必要があります：{values}",
+      "isEnum": "{field} は次のいずれかである必要があります：{values}",
+      "isUuid": "{field} は有効な UUID である必要があります",
+      "isDateString": "{field} は有効な日付である必要があります",
+      "isInt": "{field} は整数である必要があります",
+      "isNumber": "{field} は数値である必要があります",
+      "isNumberString": "{field} は数値である必要があります",
+      "isBoolean": "{field} は true または false である必要があります",
+      "isArray": "{field} はリストである必要があります",
+      "isObject": "{field} はオブジェクトである必要があります",
+      "arrayMinSize": "{field} には {min} 件以上の項目が必要です",
+      "arrayMaxSize": "{field} の項目は {max} 件以内である必要があります",
+      "arrayNotEmpty": "{field} を空にすることはできません",
+      "equals": "{field} は {value} である必要があります",
+      "matches": "{field} の形式が無効です",
+      "min": "{field} は {min} 以上である必要があります",
+      "max": "{field} は {max} 以下である必要があります",
+      "nestedValidation": "{field} は有効なオブジェクトである必要があります",
+      "whitelistValidation": "{field} は許可されていません",
+      "acceptTerms": "利用規約に同意する必要があります"
+    },
+    "fields": {
+      "username": "ユーザー名",
+      "usernameOrEmail": "ユーザー名/メールアドレス",
+      "email": "メールアドレス",
+      "password": "パスワード",
+      "repeatPassword": "パスワード（確認）",
+      "currentPassword": "現在のパスワード",
+      "newPassword": "新しいパスワード",
+      "firstName": "名",
+      "lastName": "姓",
+      "name": "氏名",
+      "gender": "性別",
+      "phone": "電話番号",
+      "phoneNumber": "電話番号",
+      "country": "国",
+      "affiliation": "所属",
+      "acceptTerms": "利用規約への同意",
+      "locale": "言語",
+      "role": "ロール",
+      "token": "トークン",
+      "paperTitle": "論文タイトル",
+      "abstractText": "要旨",
+      "keywords": "キーワード",
+      "subTheme": "サブテーマ",
+      "subThemes": "サブテーマ",
+      "authors": "著者",
+      "conferenceId": "学会",
+      "conferenceName": "学会名",
+      "conferenceDate": "学会開催日",
+      "conferenceEndDate": "学会終了日",
+      "conferenceStatus": "学会のステータス",
+      "description": "説明",
+      "status": "ステータス",
+      "reason": "理由",
+      "note": "メモ",
+      "subject": "件名",
+      "bodyHtml": "メール本文",
+      "totalAmount": "合計金額",
+      "isMember": "会員区分",
+      "paperId": "論文",
+      "paperIds": "論文",
+      "reviewerId": "査読者",
+      "room": "会場",
+      "scheduleDate": "スケジュールの日付",
+      "scheduleTime": "スケジュールの時刻",
+      "sessionName": "セッション名",
+      "deadline": "期限",
+      "to": "送信先メールアドレス",
+      "value": "値",
+      "action": "操作",
+      "type": "種類",
+      "content": "内容"
+    }
+  },
+  "certificates": {
+    "reasons": {
+      "awaitingPresence": "出席確認待ち（まだ出席として記録されていません）",
+      "awaitingPayment": "支払いの確認待ち",
+      "notReleased": "証明書はまだ委員会により公開されていません"
+    }
+  },
+  "labels": {
+    "reviewerTeam": "査読チーム",
+    "segments": {
+      "presenter": "発表者",
+      "participant": "参加者"
+    },
+    "paymentStatus": {
+      "verified": "確認済み",
+      "waitingVerification": "確認待ち",
+      "waitingPayment": "支払い待ち",
+      "rejected": "証明却下",
+      "waitingCalculation": "金額算出待ち",
+      "other": "その他のステータス"
+    },
+    "actionItems": {
+      "proofsAwaiting": "確認待ちの振込証明",
+      "papersWaiting": "判定待ちの論文",
+      "authorReplies": "未回答の著者からの返信",
+      "papersUnassigned": "査読者未割り当ての論文",
+      "unpaid": "未払いの請求"
+    },
+    "reportColumns": {
+      "paperId": "論文 ID",
+      "paperTitle": "論文タイトル",
+      "conference": "学会",
+      "paperStatus": "論文ステータス",
+      "conferenceStatus": "学会ステータス",
+      "type": "種類",
+      "subTheme": "サブテーマ",
+      "keywords": "キーワード",
+      "submitterName": "投稿者",
+      "submitterEmail": "投稿者のメールアドレス",
+      "writers": "著者（全員）",
+      "writerEmails": "著者のメールアドレス",
+      "paymentStatus": "支払いステータス",
+      "totalPayment": "支払総額（IDR）",
+      "sentLoa": "LoA 送信済み",
+      "documentUrl": "論文ファイルのリンク",
+      "paymentId": "支払い ID",
+      "totalAmount": "合計金額（IDR）",
+      "dueDate": "支払期限",
+      "sentInvoice": "請求書送信済み",
+      "writerName": "著者（請求項目）",
+      "writerEmail": "著者のメールアドレス",
+      "writerFee": "著者の料金（IDR）",
+      "isMember": "IAPA 会員",
+      "proofUrl": "振込証明のリンク",
+      "attendanceId": "出席 ID",
+      "name": "氏名",
+      "email": "メールアドレス",
+      "role": "ロール",
+      "createdAt": "日時",
+      "side": "送信元",
+      "senderName": "送信者",
+      "senderEmail": "送信者のメールアドレス",
+      "body": "メッセージ",
+      "fileUrl": "添付ファイルのリンク"
+    },
+    "settings": {
+      "smtpHost": "SMTP ホスト",
+      "smtpPort": "SMTP ポート",
+      "smtpUser": "SMTP ユーザー",
+      "smtpPassword": "SMTP パスワード",
+      "smtpFromName": "メール送信者名",
+      "manualTransferEnabled": "支払い方法：手動振込を有効にする",
+      "bankName": "銀行名",
+      "bankHolder": "口座名義",
+      "bankAccountNumber": "口座番号",
+      "deadlineText": "支払期限（自由記述。例：「請求書受領後7日以内」）"
+    }
+  },
+  "emails": {
+    "loa": {
+      "label": "採択通知書（LoA）",
+      "subject": "採択通知書（Letter of Acceptance）— IAPA 学会",
+      "bodyHtml": "<p>{{firstName}} 様</p><p>ご投稿論文 <strong>{{paperTitle}}</strong> の採択通知書（Letter of Acceptance）を添付いたしますので、ご確認ください。</p>"
+    },
+    "certificate": {
+      "label": "証明書（発表者/参加者）",
+      "subject": "{{type}}証明書のご案内 — IAPA 学会",
+      "bodyHtml": "<p>{{name}} 様</p><p><strong>{{type}}</strong>としての電子証明書をご利用いただけるようになりました。ログインのうえ、ダッシュボードからダウンロードしてください：</p><p><a href=\"{{dashboardLink}}\">{{dashboardLink}}</a></p>"
+    },
+    "certificate_award": {
+      "label": "受賞証明書（最優秀論文賞 / 最優秀発表者賞）",
+      "subject": "{{awardLabel}} 証明書 — IAPA 学会",
+      "bodyHtml": "<p>{{firstName}} 様</p><p>おめでとうございます！{{awardLabel}} の電子証明書を添付いたしますので、ご確認ください。</p>"
+    },
+    "invoice": {
+      "label": "支払い請求書",
+      "subject": "お支払いの請求書 — IAPA 学会",
+      "bodyHtml": "<p>{{firstName}} 様</p><p>{{description}}お支払いの請求書を添付いたしますので、ご確認ください。</p>{{deadlineBlock}}"
+    },
+    "receipt": {
+      "label": "領収書",
+      "subject": "お支払いの領収書 — IAPA 学会",
+      "bodyHtml": "<p>{{firstName}} 様</p><p>{{description}}お支払いを受領し、確認いたしました。領収書を添付いたしますので、ご確認ください。</p>"
+    },
+    "paper_feedback": {
+      "label": "査読チームからの論文フィードバック",
+      "subject": "ご投稿論文への新しいフィードバック — {{conferenceName}}",
+      "bodyHtml": "<p>{{firstName}} 様</p><p>査読チームから、ご投稿論文 <strong>{{paperTitle}}</strong> に新しいフィードバックが届きました。</p><p>ログインのうえ、次のページでフィードバックの確認と返信を行ってください：<a href=\"{{threadLink}}\">{{threadLink}}</a></p>"
+    },
+    "password_reset": {
+      "label": "パスワードの再設定",
+      "subject": "パスワードの再設定 — IAPA OCS",
+      "bodyHtml": "<p>{{firstName}} 様</p><p>以下のリンクをクリックして、パスワードを再設定してください（有効期限：1時間）：</p><p><a href=\"{{resetLink}}\">{{resetLink}}</a></p><p>パスワードの再設定をリクエストしていない場合は、このメールを無視してください。パスワードは安全に保たれています。</p>"
+    },
+    "vars": {
+      "invoiceForPaper": "ご投稿論文に関する",
+      "invoiceForParticipation": "学会へのご参加に関する",
+      "receiptForPaper": "論文「{paperTitle}」に関する",
+      "receiptForParticipation": "学会参加者としてのご参加に関する",
+      "deadlineBlock": "<p><strong>お支払い期限：{deadline}</strong></p>"
+    },
+    "testSmtp": {
+      "subject": "SMTP テスト — newocs",
+      "bodyHtml": "<p>これは newocs のシステム設定ページから送信されたテストメールです。このメールが届いていれば、SMTP の設定は正しく行われています。</p>"
+    }
+  }
+}

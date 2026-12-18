@@ -1,1 +1,346 @@
-{}
+{
+  "errors": {
+    "common": {
+      "invalidLink": "链接无效或已过期",
+      "invalidConferenceId": "conferenceId 无效",
+      "fileNotFound": "未找到文件",
+      "invalidLocale": "未知语言：{locale}"
+    },
+    "upload": {
+      "invalidPath": "文件路径无效",
+      "invalidUrl": "文件 URL 无效",
+      "invalidImage": "图片文件无效或已损坏",
+      "designImage": "证书设计图必须为 PNG 或 JPEG 图片",
+      "signaturePng": "签名必须为（透明背景的）PNG 图片",
+      "posterImage": "海报必须为图片",
+      "paperPdf": "论文文档必须为 PDF 文件",
+      "feedbackType": "反馈文件必须为 PDF、DOC 或 DOCX 文件",
+      "invalidFeedback": "反馈文件无效或已损坏",
+      "proofType": "转账凭证必须为 PDF、PNG 或 JPEG 文件",
+      "invalidProof": "转账凭证文件无效或已损坏"
+    },
+    "auth": {
+      "passwordMismatch": "两次输入的密码不一致",
+      "currentPasswordWrong": "当前密码不正确",
+      "resetLinkInvalid": "密码重置链接无效或已过期，请重新申请链接。",
+      "invalidCredentials": "用户名/邮箱或密码错误",
+      "passwordChangeWhileImpersonating": "管理员以该用户身份登录期间无法修改密码",
+      "adminGateWrong": "管理入口密码错误"
+    },
+    "users": {
+      "notFound": "未找到用户",
+      "usernameRequired": "用户名不能为空",
+      "usernameTaken": "用户名已存在",
+      "emailTaken": "邮箱已存在",
+      "roleNotFound": "未找到角色“{role}”",
+      "deleteSelf": "您不能删除自己的账户",
+      "impersonateNested": "请先返回您的管理员账户，再以其他用户身份登录",
+      "impersonateSelf": "您不能以自己的身份登录",
+      "impersonateParticipantOnly": "“以该用户身份登录”仅适用于参会者账户"
+    },
+    "roles": {
+      "notFound": "未找到角色",
+      "nameTaken": "该角色名称已被使用",
+      "systemUndeletable": "系统角色无法删除",
+      "inUse": "仍有用户拥有此角色，请先更改这些用户的角色",
+      "unknownPermission": "未知权限：{permission}"
+    },
+    "conference": {
+      "notFound": "未找到会议",
+      "notActive": "所选会议未启用或无法找到"
+    },
+    "papers": {
+      "notFound": "未找到论文",
+      "notYours": "此论文不属于您",
+      "submitterNotFound": "未找到论文投稿人",
+      "noDocument": "此论文尚无文档",
+      "noFeedback": "此论文尚无任何反馈",
+      "documentRequired": "必须上传论文文档",
+      "authorNameAffiliationRequired": "作者姓名和所属机构为必填项",
+      "authorGenderInvalid": "作者性别无效",
+      "authorEmailInvalid": "作者邮箱无效：{email}",
+      "authorPhoneInvalid": "作者电话号码无效：{phone}",
+      "titleInvalid": "论文标题无效",
+      "authorsInvalid": "作者数据无效",
+      "authorsRequired": "至少需要一位作者",
+      "submissionNotOpen": "本次会议的论文投稿尚未开放",
+      "submissionClosed": "本次会议的论文投稿已截止"
+    },
+    "assignReviewer": {
+      "noSubmitter": "此论文没有投稿人",
+      "alreadyAssigned": "该审稿人已被分配到此论文"
+    },
+    "paperFeedback": {
+      "emptyMessage": "请撰写消息或附加文件",
+      "tooLong": "消息长度不得超过 {max} 个字符"
+    },
+    "loa": {
+      "notAccepted": "您的论文尚未被录用或不存在。"
+    },
+    "attendance": {
+      "presenterNotFound": "未找到报告人"
+    },
+    "participant": {
+      "notFound": "未找到参会者",
+      "dataNotFound": "未找到参会者数据",
+      "registrationNotOpen": "本次会议的参会者注册尚未开放",
+      "registrationClosed": "本次会议的参会者注册已截止",
+      "alreadyPresenter": "您已作为报告人在本次会议提交了论文，因此无需再以普通参会者身份报名",
+      "alreadyRegistered": "您已注册为本次会议的参会者",
+      "registeredElsewhere": "您目前仍是另一场正在进行的会议的注册参会者，请联系管理员。"
+    },
+    "certificates": {
+      "notFound": "未找到证书",
+      "notYours": "此证书不属于您",
+      "attendanceNotFound": "未找到出席记录",
+      "recipientIncomplete": "证书获得者数据不完整",
+      "cannotSendYet": "暂时无法发送：{reason}",
+      "cannotDownloadYet": "证书暂时无法下载",
+      "bestPaperNotSet": "本次会议尚未设置最佳论文奖",
+      "bestPresenterNotSet": "本次会议尚未设置最佳报告人奖"
+    },
+    "certificateTemplates": {
+      "notFound": "未找到证书模板",
+      "inUse": "该模板仍被以下会议使用：{names}",
+      "publishedBoolean": "published 必须为 true 或 false"
+    },
+    "emailTemplates": {
+      "unknown": "未知邮件模板“{key}”"
+    },
+    "functionalTest": {
+      "disabled": "功能测试当前已停用。"
+    },
+    "payment": {
+      "notFound": "未找到付款记录",
+      "notYours": "此付款记录不属于您",
+      "dataNotFound": "未找到付款数据。",
+      "proofRequired": "必须上传转账凭证文件",
+      "proofNotFound": "未找到转账凭证",
+      "noProofForPayment": "此付款尚未上传转账凭证",
+      "noProofForParticipant": "该参会者尚未上传转账凭证",
+      "paperNeedsAuthor": "每篇论文至少须有一位作者",
+      "writerNotInPaper": "作者 {writerId} 不属于此论文",
+      "alreadyVerified": "此付款已核实。",
+      "alreadyRejected": "此付款已被驳回。",
+      "rejectReasonRequired": "必须填写驳回原因",
+      "overrideVerified": "此付款已核实。请先使用核实按钮将其驳回，再覆盖金额，覆盖完成后重新核实。",
+      "amountNotCalculated": "金额暂时无法计算",
+      "invoiceNotDownloadable": "无法下载账单：付款尚未核实，或账单从未发送",
+      "invoiceNotAvailable": "账单暂不可用，请等待管理员确认。",
+      "receiptNotAvailable": "收据仅在付款核实后提供。",
+      "receiptNotSendable": "收据仅可在付款核实后发送。"
+    },
+    "mailer": {
+      "smtpNotConfigured": "尚未配置 SMTP，请在 /admin/settings 中进行设置。"
+    },
+    "validation": {
+      "default": "{field}无效",
+      "isDefined": "{field}为必填项",
+      "isNotEmpty": "{field}为必填项",
+      "isString": "{field}必须为文本",
+      "isEmail": "{field}必须为有效的邮箱地址",
+      "minLength": "{field}长度至少为 {min} 个字符",
+      "maxLength": "{field}长度不得超过 {max} 个字符",
+      "length": "{field}长度必须在 {min} 到 {max} 个字符之间",
+      "isIn": "{field}必须为以下值之一：{values}",
+      "isEnum": "{field}必须为以下值之一：{values}",
+      "isUuid": "{field}必须为有效的 UUID",
+      "isDateString": "{field}必须为有效日期",
+      "isInt": "{field}必须为整数",
+      "isNumber": "{field}必须为数字",
+      "isNumberString": "{field}必须为数字",
+      "isBoolean": "{field}必须为 true 或 false",
+      "isArray": "{field}必须为列表",
+      "isObject": "{field}必须为对象",
+      "arrayMinSize": "{field}至少须包含 {min} 项",
+      "arrayMaxSize": "{field}最多可包含 {max} 项",
+      "arrayNotEmpty": "{field}不能为空",
+      "equals": "{field}必须为 {value}",
+      "matches": "{field}格式无效",
+      "min": "{field}不得小于 {min}",
+      "max": "{field}不得大于 {max}",
+      "nestedValidation": "{field}必须为有效对象",
+      "whitelistValidation": "不允许提供{field}",
+      "acceptTerms": "您必须接受《条款与条件》"
+    },
+    "fields": {
+      "username": "用户名",
+      "usernameOrEmail": "用户名/邮箱",
+      "email": "邮箱",
+      "password": "密码",
+      "repeatPassword": "确认密码",
+      "currentPassword": "当前密码",
+      "newPassword": "新密码",
+      "firstName": "名",
+      "lastName": "姓",
+      "name": "姓名",
+      "gender": "性别",
+      "phone": "电话号码",
+      "phoneNumber": "电话号码",
+      "country": "国家/地区",
+      "affiliation": "所属机构",
+      "acceptTerms": "接受《条款与条件》",
+      "locale": "语言",
+      "role": "角色",
+      "token": "令牌",
+      "paperTitle": "论文标题",
+      "abstractText": "摘要",
+      "keywords": "关键词",
+      "subTheme": "分主题",
+      "subThemes": "分主题",
+      "authors": "作者",
+      "conferenceId": "会议",
+      "conferenceName": "会议名称",
+      "conferenceDate": "会议日期",
+      "conferenceEndDate": "会议结束日期",
+      "conferenceStatus": "会议状态",
+      "description": "描述",
+      "status": "状态",
+      "reason": "原因",
+      "note": "备注",
+      "subject": "主题",
+      "bodyHtml": "邮件正文",
+      "totalAmount": "总金额",
+      "isMember": "会员身份",
+      "paperId": "论文",
+      "paperIds": "论文",
+      "reviewerId": "审稿人",
+      "room": "会议室",
+      "scheduleDate": "日程日期",
+      "scheduleTime": "日程时间",
+      "sessionName": "场次名称",
+      "deadline": "截止日期",
+      "to": "收件人邮箱",
+      "value": "值",
+      "action": "操作",
+      "type": "类型",
+      "content": "内容"
+    }
+  },
+  "certificates": {
+    "reasons": {
+      "awaitingPresence": "等待出席确认（尚未标记为出席）",
+      "awaitingPayment": "等待付款核实",
+      "notReleased": "委员会尚未发布证书"
+    }
+  },
+  "labels": {
+    "reviewerTeam": "评审团队",
+    "segments": {
+      "presenter": "报告人",
+      "participant": "参会者"
+    },
+    "paymentStatus": {
+      "verified": "已核实",
+      "waitingVerification": "等待核实",
+      "waitingPayment": "等待付款",
+      "rejected": "凭证已驳回",
+      "waitingCalculation": "等待计算",
+      "other": "其他状态"
+    },
+    "actionItems": {
+      "proofsAwaiting": "等待核实的转账凭证",
+      "papersWaiting": "等待决定的论文",
+      "authorReplies": "未答复的作者回复",
+      "papersUnassigned": "未分配审稿人的论文",
+      "unpaid": "未付款账单"
+    },
+    "reportColumns": {
+      "paperId": "论文编号",
+      "paperTitle": "论文标题",
+      "conference": "会议",
+      "paperStatus": "论文状态",
+      "conferenceStatus": "会议状态",
+      "type": "类型",
+      "subTheme": "分主题",
+      "keywords": "关键词",
+      "submitterName": "投稿人",
+      "submitterEmail": "投稿人邮箱",
+      "writers": "作者（全部）",
+      "writerEmails": "作者邮箱",
+      "paymentStatus": "付款状态",
+      "totalPayment": "付款总额（IDR）",
+      "sentLoa": "LoA 已发送",
+      "documentUrl": "论文文档链接",
+      "paymentId": "付款编号",
+      "totalAmount": "总金额（IDR）",
+      "dueDate": "截止日期",
+      "sentInvoice": "账单已发送",
+      "writerName": "作者（计费项）",
+      "writerEmail": "作者邮箱",
+      "writerFee": "作者费用（IDR）",
+      "isMember": "IAPA 会员",
+      "proofUrl": "付款凭证链接",
+      "attendanceId": "出席编号",
+      "name": "姓名",
+      "email": "邮箱",
+      "role": "角色",
+      "createdAt": "时间",
+      "side": "来自",
+      "senderName": "发送人",
+      "senderEmail": "发送人邮箱",
+      "body": "消息",
+      "fileUrl": "附件链接"
+    },
+    "settings": {
+      "smtpHost": "SMTP 主机",
+      "smtpPort": "SMTP 端口",
+      "smtpUser": "SMTP 用户名",
+      "smtpPassword": "SMTP 密码",
+      "smtpFromName": "邮件发件人名称",
+      "manualTransferEnabled": "付款方式：启用人工转账",
+      "bankName": "银行名称",
+      "bankHolder": "账户持有人姓名",
+      "bankAccountNumber": "账号",
+      "deadlineText": "付款截止日期（自由文本，例如“收到账单后 7 天内”）"
+    }
+  },
+  "emails": {
+    "loa": {
+      "label": "录用通知书（LoA）",
+      "subject": "录用通知书 — IAPA 会议",
+      "bodyHtml": "<p>尊敬的 {{firstName}}：</p><p>随函附上您论文的录用通知书（Letter of Acceptance）：<strong>{{paperTitle}}</strong>。</p>"
+    },
+    "certificate": {
+      "label": "证书（报告人/参会者）",
+      "subject": "您的{{type}}证书现已可供下载 — IAPA 会议",
+      "bodyHtml": "<p>尊敬的 {{name}}：</p><p>您作为<strong>{{type}}</strong>的电子证书现已可供下载。请登录并在您的仪表板中下载：</p><p><a href=\"{{dashboardLink}}\">{{dashboardLink}}</a></p>"
+    },
+    "certificate_award": {
+      "label": "获奖证书（最佳论文奖 / 最佳报告人奖）",
+      "subject": "{{awardLabel}}证书 — IAPA 会议",
+      "bodyHtml": "<p>尊敬的 {{firstName}}：</p><p>恭喜您！随函附上您的{{awardLabel}}电子证书。</p>"
+    },
+    "invoice": {
+      "label": "付款账单",
+      "subject": "付款账单 — IAPA 会议",
+      "bodyHtml": "<p>尊敬的 {{firstName}}：</p><p>随函附上您{{description}}的付款账单。</p>{{deadlineBlock}}"
+    },
+    "receipt": {
+      "label": "付款收据",
+      "subject": "付款收据 — IAPA 会议",
+      "bodyHtml": "<p>尊敬的 {{firstName}}：</p><p>随函附上收据，确认您{{description}}的款项已收到并核实。</p>"
+    },
+    "paper_feedback": {
+      "label": "评审团队的论文反馈",
+      "subject": "您的论文有新反馈 — {{conferenceName}}",
+      "bodyHtml": "<p>尊敬的 {{firstName}}：</p><p>评审团队已就您的论文<strong>{{paperTitle}}</strong>发送了新的反馈。</p><p>请登录以下链接查看并回复反馈：<a href=\"{{threadLink}}\">{{threadLink}}</a></p>"
+    },
+    "password_reset": {
+      "label": "密码重置",
+      "subject": "密码重置 — IAPA OCS",
+      "bodyHtml": "<p>尊敬的 {{firstName}}：</p><p>请点击以下链接重置您的密码（1 小时内有效）：</p><p><a href=\"{{resetLink}}\">{{resetLink}}</a></p><p>如果您并未申请重置密码，请忽略此邮件——您的密码依然安全。</p>"
+    },
+    "vars": {
+      "invoiceForPaper": "论文",
+      "invoiceForParticipation": "参会",
+      "receiptForPaper": "就论文“{paperTitle}”所缴",
+      "receiptForParticipation": "作为会议参会者所缴",
+      "deadlineBlock": "<p><strong>付款截止日期：{deadline}</strong></p>"
+    },
+    "testSmtp": {
+      "subject": "SMTP 测试 — newocs",
+      "bodyHtml": "<p>这是一封来自 newocs 系统设置页面的测试邮件。如果您收到此邮件，说明您的 SMTP 配置正确。</p>"
+    }
+  }
+}

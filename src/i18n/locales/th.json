@@ -1,1 +1,346 @@
-{}
+{
+  "errors": {
+    "common": {
+      "invalidLink": "ลิงก์ไม่ถูกต้องหรือหมดอายุแล้ว",
+      "invalidConferenceId": "conferenceId ไม่ถูกต้อง",
+      "fileNotFound": "ไม่พบไฟล์",
+      "invalidLocale": "ไม่รู้จักภาษา: {locale}"
+    },
+    "upload": {
+      "invalidPath": "เส้นทางไฟล์ไม่ถูกต้อง",
+      "invalidUrl": "URL ของไฟล์ไม่ถูกต้อง",
+      "invalidImage": "ไฟล์รูปภาพไม่ถูกต้องหรือเสียหาย",
+      "designImage": "ภาพออกแบบเกียรติบัตรต้องเป็นไฟล์รูปภาพ PNG หรือ JPEG",
+      "signaturePng": "ลายมือชื่อต้องเป็นไฟล์รูปภาพ PNG (พื้นหลังโปร่งใส)",
+      "posterImage": "โปสเตอร์ต้องเป็นไฟล์รูปภาพ",
+      "paperPdf": "เอกสารบทความต้องเป็นไฟล์ PDF",
+      "feedbackType": "ไฟล์ข้อเสนอแนะต้องเป็นไฟล์ PDF, DOC หรือ DOCX",
+      "invalidFeedback": "ไฟล์ข้อเสนอแนะไม่ถูกต้องหรือเสียหาย",
+      "proofType": "หลักฐานการโอนเงินต้องเป็นไฟล์ PDF, PNG หรือ JPEG",
+      "invalidProof": "ไฟล์หลักฐานการโอนเงินไม่ถูกต้องหรือเสียหาย"
+    },
+    "auth": {
+      "passwordMismatch": "รหัสผ่านไม่ตรงกัน",
+      "currentPasswordWrong": "รหัสผ่านปัจจุบันไม่ถูกต้อง",
+      "resetLinkInvalid": "ลิงก์รีเซ็ตรหัสผ่านไม่ถูกต้องหรือหมดอายุแล้ว กรุณาขอลิงก์ใหม่",
+      "invalidCredentials": "ชื่อผู้ใช้/อีเมล หรือรหัสผ่านไม่ถูกต้อง",
+      "passwordChangeWhileImpersonating": "ไม่สามารถเปลี่ยนรหัสผ่านได้ขณะที่ผู้ดูแลระบบเข้าสู่ระบบในนามผู้ใช้รายนี้",
+      "adminGateWrong": "รหัสผ่านสำหรับเข้าพื้นที่ผู้ดูแลระบบไม่ถูกต้อง"
+    },
+    "users": {
+      "notFound": "ไม่พบผู้ใช้",
+      "usernameRequired": "ชื่อผู้ใช้ต้องไม่เว้นว่าง",
+      "usernameTaken": "ชื่อผู้ใช้นี้มีอยู่แล้ว",
+      "emailTaken": "อีเมลนี้มีอยู่แล้ว",
+      "roleNotFound": "ไม่พบบทบาท \"{role}\"",
+      "deleteSelf": "ท่านไม่สามารถลบบัญชีของตนเองได้",
+      "impersonateNested": "กรุณากลับสู่บัญชีผู้ดูแลระบบของท่านก่อนเข้าสู่ระบบในนามผู้ใช้อื่น",
+      "impersonateSelf": "ท่านไม่สามารถเข้าสู่ระบบในนามของตนเองได้",
+      "impersonateParticipantOnly": "\"เข้าสู่ระบบในนาม\" ใช้ได้กับบัญชีผู้เข้าร่วมเท่านั้น"
+    },
+    "roles": {
+      "notFound": "ไม่พบบทบาท",
+      "nameTaken": "ชื่อบทบาทนี้ถูกใช้งานแล้ว",
+      "systemUndeletable": "ไม่สามารถลบบทบาทของระบบได้",
+      "inUse": "ยังมีผู้ใช้ที่มีบทบาทนี้อยู่ กรุณาเปลี่ยนบทบาทของผู้ใช้เหล่านั้นก่อน",
+      "unknownPermission": "ไม่รู้จักสิทธิ์: {permission}"
+    },
+    "conference": {
+      "notFound": "ไม่พบการประชุม",
+      "notActive": "การประชุมที่เลือกไม่ได้เปิดใช้งานหรือไม่พบในระบบ"
+    },
+    "papers": {
+      "notFound": "ไม่พบบทความ",
+      "notYours": "บทความนี้ไม่ใช่ของท่าน",
+      "submitterNotFound": "ไม่พบผู้ส่งบทความ",
+      "noDocument": "บทความนี้ยังไม่มีเอกสาร",
+      "noFeedback": "บทความนี้ยังไม่มีข้อเสนอแนะ",
+      "documentRequired": "ต้องอัปโหลดเอกสารบทความ",
+      "authorNameAffiliationRequired": "ต้องระบุชื่อและสังกัดของผู้เขียน",
+      "authorGenderInvalid": "เพศของผู้เขียนไม่ถูกต้อง",
+      "authorEmailInvalid": "อีเมลของผู้เขียนไม่ถูกต้อง: {email}",
+      "authorPhoneInvalid": "หมายเลขโทรศัพท์ของผู้เขียนไม่ถูกต้อง: {phone}",
+      "titleInvalid": "ชื่อบทความไม่ถูกต้อง",
+      "authorsInvalid": "ข้อมูลผู้เขียนไม่ถูกต้อง",
+      "authorsRequired": "ต้องมีผู้เขียนอย่างน้อยหนึ่งคน",
+      "submissionNotOpen": "การส่งบทความสำหรับการประชุมนี้ยังไม่เปิด",
+      "submissionClosed": "การส่งบทความสำหรับการประชุมนี้ปิดแล้ว"
+    },
+    "assignReviewer": {
+      "noSubmitter": "บทความนี้ไม่มีผู้ส่ง",
+      "alreadyAssigned": "ผู้ทรงคุณวุฒิท่านนี้ได้รับมอบหมายบทความนี้อยู่แล้ว"
+    },
+    "paperFeedback": {
+      "emptyMessage": "กรุณาเขียนข้อความหรือแนบไฟล์",
+      "tooLong": "ข้อความมีความยาวได้ไม่เกิน {max} ตัวอักษร"
+    },
+    "loa": {
+      "notAccepted": "บทความของท่านยังไม่ได้รับการตอบรับหรือไม่มีอยู่ในระบบ"
+    },
+    "attendance": {
+      "presenterNotFound": "ไม่พบผู้นำเสนอ"
+    },
+    "participant": {
+      "notFound": "ไม่พบผู้เข้าร่วม",
+      "dataNotFound": "ไม่พบข้อมูลผู้เข้าร่วม",
+      "registrationNotOpen": "การลงทะเบียนผู้เข้าร่วมสำหรับการประชุมนี้ยังไม่เปิด",
+      "registrationClosed": "การลงทะเบียนผู้เข้าร่วมสำหรับการประชุมนี้ปิดแล้ว",
+      "alreadyPresenter": "ท่านได้ส่งบทความในฐานะผู้นำเสนอในการประชุมนี้แล้ว จึงไม่จำเป็นต้องลงทะเบียนเป็นผู้เข้าร่วมทั่วไป",
+      "alreadyRegistered": "ท่านได้ลงทะเบียนเป็นผู้เข้าร่วมในการประชุมนี้แล้ว",
+      "registeredElsewhere": "ท่านยังมีสถานะเป็นผู้เข้าร่วมในการประชุมอื่นที่กำลังดำเนินอยู่ กรุณาติดต่อผู้ดูแลระบบ"
+    },
+    "certificates": {
+      "notFound": "ไม่พบเกียรติบัตร",
+      "notYours": "เกียรติบัตรนี้ไม่ใช่ของท่าน",
+      "attendanceNotFound": "ไม่พบบันทึกการเข้าร่วม",
+      "recipientIncomplete": "ข้อมูลผู้รับเกียรติบัตรไม่ครบถ้วน",
+      "cannotSendYet": "ยังไม่สามารถส่งได้: {reason}",
+      "cannotDownloadYet": "ยังไม่สามารถดาวน์โหลดเกียรติบัตรได้",
+      "bestPaperNotSet": "ยังไม่ได้กำหนดบทความดีเด่น (Best Paper) สำหรับการประชุมนี้",
+      "bestPresenterNotSet": "ยังไม่ได้กำหนดผู้นำเสนอดีเด่น (Best Presenter) สำหรับการประชุมนี้"
+    },
+    "certificateTemplates": {
+      "notFound": "ไม่พบเทมเพลตเกียรติบัตร",
+      "inUse": "เทมเพลตนี้ยังถูกใช้งานโดยการประชุม: {names}",
+      "publishedBoolean": "published ต้องเป็น true หรือ false"
+    },
+    "emailTemplates": {
+      "unknown": "ไม่รู้จักเทมเพลตอีเมล \"{key}\""
+    },
+    "functionalTest": {
+      "disabled": "ขณะนี้ปิดการทดสอบการทำงานอยู่"
+    },
+    "payment": {
+      "notFound": "ไม่พบการชำระเงิน",
+      "notYours": "การชำระเงินนี้ไม่ใช่ของท่าน",
+      "dataNotFound": "ไม่พบข้อมูลการชำระเงิน",
+      "proofRequired": "ต้องอัปโหลดไฟล์หลักฐานการโอนเงิน",
+      "proofNotFound": "ไม่พบหลักฐานการโอนเงิน",
+      "noProofForPayment": "ยังไม่มีการอัปโหลดหลักฐานการโอนเงินสำหรับการชำระเงินนี้",
+      "noProofForParticipant": "ยังไม่มีการอัปโหลดหลักฐานการโอนเงินสำหรับผู้เข้าร่วมรายนี้",
+      "paperNeedsAuthor": "บทความต้องมีผู้เขียนอย่างน้อยหนึ่งคน",
+      "writerNotInPaper": "ผู้เขียน {writerId} ไม่ได้อยู่ในบทความนี้",
+      "alreadyVerified": "การชำระเงินนี้ได้รับการตรวจสอบแล้ว",
+      "alreadyRejected": "การชำระเงินนี้ถูกปฏิเสธแล้ว",
+      "rejectReasonRequired": "ต้องระบุเหตุผลในการปฏิเสธ",
+      "overrideVerified": "การชำระเงินนี้ได้รับการตรวจสอบแล้ว กรุณาปฏิเสธก่อนโดยใช้ปุ่มตรวจสอบ แล้วจึงแก้ไขจำนวนเงิน จากนั้นตรวจสอบยืนยันอีกครั้งหลังการแก้ไข",
+      "amountNotCalculated": "ยังไม่สามารถคำนวณจำนวนเงินได้",
+      "invoiceNotDownloadable": "ไม่สามารถดาวน์โหลดใบแจ้งหนี้ได้: การชำระเงินยังไม่ได้รับการตรวจสอบ หรือยังไม่เคยส่งใบแจ้งหนี้",
+      "invoiceNotAvailable": "ใบแจ้งหนี้ยังไม่พร้อมใช้งาน กรุณารอการยืนยันจากผู้ดูแลระบบ",
+      "receiptNotAvailable": "ใบเสร็จรับเงินจะพร้อมใช้งานหลังจากการชำระเงินได้รับการตรวจสอบแล้วเท่านั้น",
+      "receiptNotSendable": "สามารถส่งใบเสร็จรับเงินได้หลังจากการชำระเงินได้รับการตรวจสอบแล้วเท่านั้น"
+    },
+    "mailer": {
+      "smtpNotConfigured": "ยังไม่ได้กำหนดค่า SMTP กรุณาตั้งค่าที่ /admin/settings"
+    },
+    "validation": {
+      "default": "{field} ไม่ถูกต้อง",
+      "isDefined": "จำเป็นต้องระบุ{field}",
+      "isNotEmpty": "จำเป็นต้องระบุ{field}",
+      "isString": "{field} ต้องเป็นข้อความ",
+      "isEmail": "{field} ต้องเป็นที่อยู่อีเมลที่ถูกต้อง",
+      "minLength": "{field} ต้องมีความยาวอย่างน้อย {min} ตัวอักษร",
+      "maxLength": "{field} ต้องมีความยาวไม่เกิน {max} ตัวอักษร",
+      "length": "{field} ต้องมีความยาวระหว่าง {min} ถึง {max} ตัวอักษร",
+      "isIn": "{field} ต้องเป็นค่าใดค่าหนึ่งต่อไปนี้: {values}",
+      "isEnum": "{field} ต้องเป็นค่าใดค่าหนึ่งต่อไปนี้: {values}",
+      "isUuid": "{field} ต้องเป็น UUID ที่ถูกต้อง",
+      "isDateString": "{field} ต้องเป็นวันที่ที่ถูกต้อง",
+      "isInt": "{field} ต้องเป็นจำนวนเต็ม",
+      "isNumber": "{field} ต้องเป็นตัวเลข",
+      "isNumberString": "{field} ต้องเป็นตัวเลข",
+      "isBoolean": "{field} ต้องเป็น true หรือ false",
+      "isArray": "{field} ต้องเป็นรายการ",
+      "isObject": "{field} ต้องเป็นออบเจ็กต์",
+      "arrayMinSize": "{field} ต้องมีอย่างน้อย {min} รายการ",
+      "arrayMaxSize": "{field} ต้องมีไม่เกิน {max} รายการ",
+      "arrayNotEmpty": "{field} ต้องไม่ว่างเปล่า",
+      "equals": "{field} ต้องเป็น {value}",
+      "matches": "{field} มีรูปแบบไม่ถูกต้อง",
+      "min": "{field} ต้องมีค่าอย่างน้อย {min}",
+      "max": "{field} ต้องมีค่าไม่เกิน {max}",
+      "nestedValidation": "{field} ต้องเป็นออบเจ็กต์ที่ถูกต้อง",
+      "whitelistValidation": "ไม่อนุญาตให้ระบุ{field}",
+      "acceptTerms": "ท่านต้องยอมรับข้อกำหนดและเงื่อนไข"
+    },
+    "fields": {
+      "username": "ชื่อผู้ใช้",
+      "usernameOrEmail": "ชื่อผู้ใช้/อีเมล",
+      "email": "อีเมล",
+      "password": "รหัสผ่าน",
+      "repeatPassword": "ยืนยันรหัสผ่าน",
+      "currentPassword": "รหัสผ่านปัจจุบัน",
+      "newPassword": "รหัสผ่านใหม่",
+      "firstName": "ชื่อ",
+      "lastName": "นามสกุล",
+      "name": "ชื่อ",
+      "gender": "เพศ",
+      "phone": "หมายเลขโทรศัพท์",
+      "phoneNumber": "หมายเลขโทรศัพท์",
+      "country": "ประเทศ",
+      "affiliation": "สังกัด",
+      "acceptTerms": "การยอมรับข้อกำหนดและเงื่อนไข",
+      "locale": "ภาษา",
+      "role": "บทบาท",
+      "token": "โทเค็น",
+      "paperTitle": "ชื่อบทความ",
+      "abstractText": "บทคัดย่อ",
+      "keywords": "คำสำคัญ",
+      "subTheme": "หัวข้อย่อย",
+      "subThemes": "หัวข้อย่อย",
+      "authors": "ผู้เขียน",
+      "conferenceId": "การประชุม",
+      "conferenceName": "ชื่อการประชุม",
+      "conferenceDate": "วันที่จัดการประชุม",
+      "conferenceEndDate": "วันที่สิ้นสุดการประชุม",
+      "conferenceStatus": "สถานะการประชุม",
+      "description": "คำอธิบาย",
+      "status": "สถานะ",
+      "reason": "เหตุผล",
+      "note": "หมายเหตุ",
+      "subject": "หัวเรื่อง",
+      "bodyHtml": "เนื้อหาอีเมล",
+      "totalAmount": "จำนวนเงินรวม",
+      "isMember": "สถานะสมาชิก",
+      "paperId": "บทความ",
+      "paperIds": "บทความ",
+      "reviewerId": "ผู้ทรงคุณวุฒิ",
+      "room": "ห้อง",
+      "scheduleDate": "วันที่ตามกำหนดการ",
+      "scheduleTime": "เวลาตามกำหนดการ",
+      "sessionName": "ชื่อช่วงการนำเสนอ",
+      "deadline": "กำหนดส่ง",
+      "to": "อีเมลผู้รับ",
+      "value": "ค่า",
+      "action": "การกระทำ",
+      "type": "ประเภท",
+      "content": "เนื้อหา"
+    }
+  },
+  "certificates": {
+    "reasons": {
+      "awaitingPresence": "รอการยืนยันการเข้าร่วม (ยังไม่ได้บันทึกว่าเข้าร่วม)",
+      "awaitingPayment": "รอการตรวจสอบการชำระเงิน",
+      "notReleased": "คณะกรรมการยังไม่ได้เผยแพร่เกียรติบัตร"
+    }
+  },
+  "labels": {
+    "reviewerTeam": "ทีมพิจารณาบทความ",
+    "segments": {
+      "presenter": "ผู้นำเสนอ",
+      "participant": "ผู้เข้าร่วม"
+    },
+    "paymentStatus": {
+      "verified": "ตรวจสอบแล้ว",
+      "waitingVerification": "รอการตรวจสอบ",
+      "waitingPayment": "รอการชำระเงิน",
+      "rejected": "หลักฐานถูกปฏิเสธ",
+      "waitingCalculation": "รอการคำนวณ",
+      "other": "สถานะอื่น"
+    },
+    "actionItems": {
+      "proofsAwaiting": "หลักฐานการโอนเงินที่รอการตรวจสอบ",
+      "papersWaiting": "บทความที่รอคำตัดสิน",
+      "authorReplies": "คำตอบของผู้เขียนที่ยังไม่ได้ตอบกลับ",
+      "papersUnassigned": "บทความที่ยังไม่มีผู้ทรงคุณวุฒิ",
+      "unpaid": "รายการที่ยังไม่ชำระ"
+    },
+    "reportColumns": {
+      "paperId": "รหัสบทความ",
+      "paperTitle": "ชื่อบทความ",
+      "conference": "การประชุม",
+      "paperStatus": "สถานะบทความ",
+      "conferenceStatus": "สถานะการพิจารณา",
+      "type": "ประเภท",
+      "subTheme": "หัวข้อย่อย",
+      "keywords": "คำสำคัญ",
+      "submitterName": "ผู้ส่ง",
+      "submitterEmail": "อีเมลผู้ส่ง",
+      "writers": "ผู้เขียน (ทั้งหมด)",
+      "writerEmails": "อีเมลผู้เขียน",
+      "paymentStatus": "สถานะการชำระเงิน",
+      "totalPayment": "ยอดชำระรวม (IDR)",
+      "sentLoa": "ส่ง LoA แล้ว",
+      "documentUrl": "ลิงก์เอกสารบทความ",
+      "paymentId": "รหัสการชำระเงิน",
+      "totalAmount": "จำนวนเงินรวม (IDR)",
+      "dueDate": "วันครบกำหนด",
+      "sentInvoice": "ส่งใบแจ้งหนี้แล้ว",
+      "writerName": "ผู้เขียน (รายการเรียกเก็บ)",
+      "writerEmail": "อีเมลผู้เขียน",
+      "writerFee": "ค่าธรรมเนียมผู้เขียน (IDR)",
+      "isMember": "สมาชิก IAPA",
+      "proofUrl": "ลิงก์หลักฐานการชำระเงิน",
+      "attendanceId": "รหัสการเข้าร่วม",
+      "name": "ชื่อ",
+      "email": "อีเมล",
+      "role": "บทบาท",
+      "createdAt": "เวลา",
+      "side": "จาก",
+      "senderName": "ผู้ส่ง",
+      "senderEmail": "อีเมลผู้ส่ง",
+      "body": "ข้อความ",
+      "fileUrl": "ลิงก์ไฟล์แนบ"
+    },
+    "settings": {
+      "smtpHost": "โฮสต์ SMTP",
+      "smtpPort": "พอร์ต SMTP",
+      "smtpUser": "ผู้ใช้ SMTP",
+      "smtpPassword": "รหัสผ่าน SMTP",
+      "smtpFromName": "ชื่อผู้ส่งอีเมล",
+      "manualTransferEnabled": "ช่องทาง: เปิดใช้งานการโอนเงินด้วยตนเอง",
+      "bankName": "ชื่อธนาคาร",
+      "bankHolder": "ชื่อบัญชี",
+      "bankAccountNumber": "เลขที่บัญชี",
+      "deadlineText": "กำหนดชำระเงิน (ข้อความอิสระ เช่น \"ภายใน 7 วันหลังได้รับใบแจ้งหนี้\")"
+    }
+  },
+  "emails": {
+    "loa": {
+      "label": "หนังสือตอบรับบทความ (LoA)",
+      "subject": "หนังสือตอบรับบทความ (Letter of Acceptance) — การประชุม IAPA",
+      "bodyHtml": "<p>เรียน คุณ{{firstName}}</p><p>ขอส่งหนังสือตอบรับบทความ (Letter of Acceptance) สำหรับบทความของท่านเรื่อง <strong>{{paperTitle}}</strong> มาพร้อมอีเมลฉบับนี้</p>"
+    },
+    "certificate": {
+      "label": "เกียรติบัตร (ผู้นำเสนอ/ผู้เข้าร่วม)",
+      "subject": "เกียรติบัตร{{type}}ของท่านพร้อมให้ดาวน์โหลดแล้ว — การประชุม IAPA",
+      "bodyHtml": "<p>เรียน คุณ{{name}}</p><p>เกียรติบัตรอิเล็กทรอนิกส์ของท่านในฐานะ<strong>{{type}}</strong> พร้อมให้ดาวน์โหลดแล้ว กรุณาเข้าสู่ระบบและดาวน์โหลดได้จากแดชบอร์ดของท่าน:</p><p><a href=\"{{dashboardLink}}\">{{dashboardLink}}</a></p>"
+    },
+    "certificate_award": {
+      "label": "เกียรติบัตรรางวัล (Best Paper / Best Presenter)",
+      "subject": "เกียรติบัตร {{awardLabel}} — การประชุม IAPA",
+      "bodyHtml": "<p>เรียน คุณ{{firstName}}</p><p>ขอแสดงความยินดี! ขอส่งเกียรติบัตรอิเล็กทรอนิกส์ {{awardLabel}} ของท่านมาพร้อมอีเมลฉบับนี้</p>"
+    },
+    "invoice": {
+      "label": "ใบแจ้งหนี้การชำระเงิน",
+      "subject": "ใบแจ้งหนี้การชำระเงิน — การประชุม IAPA",
+      "bodyHtml": "<p>เรียน คุณ{{firstName}}</p><p>ขอส่งใบแจ้งหนี้การชำระเงิน{{description}} มาพร้อมอีเมลฉบับนี้</p>{{deadlineBlock}}"
+    },
+    "receipt": {
+      "label": "ใบเสร็จรับเงิน",
+      "subject": "ใบเสร็จรับเงิน — การประชุม IAPA",
+      "bodyHtml": "<p>เรียน คุณ{{firstName}}</p><p>ขอส่งใบเสร็จรับเงินมาพร้อมอีเมลฉบับนี้ เพื่อยืนยันว่าการชำระเงิน{{description}}ของท่านได้รับและตรวจสอบเรียบร้อยแล้ว</p>"
+    },
+    "paper_feedback": {
+      "label": "ข้อเสนอแนะต่อบทความจากทีมพิจารณาบทความ",
+      "subject": "ข้อเสนอแนะใหม่ต่อบทความของท่าน — {{conferenceName}}",
+      "bodyHtml": "<p>เรียน คุณ{{firstName}}</p><p>ทีมพิจารณาบทความได้ส่งข้อเสนอแนะใหม่ต่อบทความของท่านเรื่อง <strong>{{paperTitle}}</strong></p><p>กรุณาเข้าสู่ระบบเพื่อดูและตอบกลับข้อเสนอแนะได้ที่: <a href=\"{{threadLink}}\">{{threadLink}}</a></p>"
+    },
+    "password_reset": {
+      "label": "รีเซ็ตรหัสผ่าน",
+      "subject": "รีเซ็ตรหัสผ่าน — IAPA OCS",
+      "bodyHtml": "<p>เรียน คุณ{{firstName}}</p><p>กรุณาคลิกลิงก์ด้านล่างเพื่อรีเซ็ตรหัสผ่านของท่าน (ใช้ได้ภายใน 1 ชั่วโมง):</p><p><a href=\"{{resetLink}}\">{{resetLink}}</a></p><p>หากท่านไม่ได้ขอรีเซ็ตรหัสผ่าน กรุณาเพิกเฉยต่ออีเมลฉบับนี้ — รหัสผ่านของท่านยังคงปลอดภัย</p>"
+    },
+    "vars": {
+      "invoiceForPaper": "สำหรับบทความของท่าน",
+      "invoiceForParticipation": "สำหรับการเข้าร่วมของท่าน",
+      "receiptForPaper": "สำหรับบทความเรื่อง \"{paperTitle}\"",
+      "receiptForParticipation": "สำหรับการเข้าร่วมการประชุมในฐานะผู้เข้าร่วม",
+      "deadlineBlock": "<p><strong>กำหนดชำระเงิน: {deadline}</strong></p>"
+    },
+    "testSmtp": {
+      "subject": "ทดสอบ SMTP — newocs",
+      "bodyHtml": "<p>นี่คืออีเมลทดสอบจากหน้าการตั้งค่าระบบของ newocs หากท่านได้รับอีเมลฉบับนี้ แสดงว่าการกำหนดค่า SMTP ของท่านถูกต้อง</p>"
+    }
+  }
+}
